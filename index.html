@@ -1,1 +1,106 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON-SCP | Офіційний архів</title>
+<style>
+body {
+  margin: 0;
+  background: #101419;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #171f28;
+  padding: 25px;
+  text-align: center;
+  border-bottom: 3px solid #00aaff;
+}
+h1 { color: #00aaff; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #202a35;
+}
+nav button {
+  background: none;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 16px;
+}
+nav button:hover { background: #0077aa; }
+main { padding: 22px; max-width: 850px; margin: auto; }
+section { display: none; }
+section.active { display: block; }
+.card {
+  background: #202a35;
+  padding: 18px;
+  margin: 15px 0;
+  border-left: 4px solid #00aaff;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>NEON-SCP</h1>
+<p>Об'єднана організація NEON та SCP</p>
+<p>СИСТЕМА АРХІВУ ТА ДОСЛІДЖЕНЬ</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Головна</button>
+<button onclick="show('scp')">Архів SCP</button>
+<button onclick="show('base')">База</button>
+<button onclick="show('o5')">Рада O5</button>
+<button onclick="show('ideas')">Пропозиції</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<h2>Вітаємо в NEON-SCP</h2>
+<div class="card">
+Це офіційний інформаційний портал нашої організації.
+</div>
+</section>
+
+<section id="scp">
+<h2>Архів SCP</h2>
+<div class="card">SCP-000 — Сутність</div>
+<div class="card">SCP-002 — Selflock</div>
+<div class="card">SCP-003 — Selflock</div>
+<div class="card">SCP-004 — Deadly Sun</div>
+<div class="card">SCP-005 — Chronos</div>
+<div class="card">SCP-013 — Bliss Stone</div>
+</section>
+
+<section id="base">
+<h2>Комплекс NEON-SCP</h2>
+<div class="card">Підземна база під горами. Доступ до секторів та приміщень.</div>
+</section>
+
+<section id="o5">
+<h2>Рада O5</h2>
+<div class="card">Закритий архів керівництва організації.</div>
+</section>
+
+<section id="ideas">
+<h2>Пропозиції</h2>
+<p>Маєш ідею для нового SCP, кімнати або професії?</p>
+<p>Напиши свою пропозицію:</p>
+<textarea id="idea" placeholder="Твоя ідея..." style="width:95%;height:100px;"></textarea>
+</section>
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
+
