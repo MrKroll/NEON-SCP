@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON-SCP | Повний архів і довідник (v4)</title>
+<title>NEON-SCP | Повний архів і довідник (v5)</title>
 <style>
 :root {
-  --bg-dark: #06080b;
-  --bg-panel: #0c1016;
-  --bg-card: #121720;
-  --bg-neon-gray: #171d26;
+  --bg-dark: #05080f;
+  --bg-panel: #0a101d;
+  --bg-card: #0e1626;
+  --bg-neon-gray: #161f2e;
   --neon-blue: #00b7ff;
+  --neon-deep-blue: #0284c7;
   --neon-red: #ff2e4c;
   --neon-white: #ffffff;
   --neon-bright-gray: #e2e8f0;
   --neon-silver: #cbd5e1;
   --neon-gray: #94a3b8;
   --border-gray: #64748b;
+  --border-blue: #38bdf8;
 }
 
 * {
@@ -25,27 +27,27 @@
 
 body {
   margin: 0;
-  background: var(--bg-dark);
+  background: radial-gradient(circle at top, #0b1528 0%, var(--bg-dark) 62%);
   color: var(--neon-white);
   font-family: 'Segoe UI', Arial, sans-serif;
   overflow-x: hidden;
 }
 
 @keyframes flickerBlue {
-  0%, 100% { text-shadow: 0 0 8px rgba(0, 183, 255, 0.8), 0 0 18px rgba(0, 183, 255, 0.35); opacity: 1; }
+  0%, 100% { text-shadow: 0 0 10px rgba(0, 183, 255, 0.9), 0 0 22px rgba(2, 132, 199, 0.5); opacity: 1; }
   47% { opacity: 1; }
   48% { text-shadow: none; opacity: 0.45; }
-  49% { text-shadow: 0 0 8px rgba(0, 183, 255, 0.8); opacity: 1; }
+  49% { text-shadow: 0 0 10px rgba(0, 183, 255, 0.9); opacity: 1; }
   82% { opacity: 1; }
   83% { text-shadow: none; opacity: 0.35; }
   84% { opacity: 1; }
 }
 
-@keyframes flickerRedBorder {
-  0%, 100% { box-shadow: 0 0 12px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
-  61% { box-shadow: 0 0 12px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
-  62% { box-shadow: none; border-color: #451c24; }
-  63% { box-shadow: 0 0 12px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
+@keyframes flickerBlueBorder {
+  0%, 100% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35), 0 0 10px rgba(148, 163, 184, 0.14); border-color: var(--border-blue); }
+  61% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35); border-color: var(--border-blue); }
+  62% { box-shadow: none; border-color: #1e3a5f; }
+  63% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35); border-color: var(--border-blue); }
 }
 
 @keyframes flickerWhiteDot {
@@ -56,11 +58,11 @@ body {
 
 header {
   position: relative;
-  background: linear-gradient(180deg, #11161f 0%, #07090d 100%);
+  background: linear-gradient(180deg, #0d1a30 0%, #060b14 100%);
   padding: 26px 68px 22px 20px;
   text-align: center;
-  border-bottom: 2px solid var(--neon-white);
-  box-shadow: 0 2px 20px rgba(226, 232, 240, 0.16);
+  border-bottom: 2px solid var(--neon-blue);
+  box-shadow: 0 2px 24px rgba(0, 183, 255, 0.25), 0 1px 10px rgba(255, 255, 255, 0.12);
 }
 
 h1 {
@@ -83,12 +85,12 @@ h1 {
   gap: 8px;
   margin-top: 8px;
   padding: 4px 12px;
-  border: 1px solid var(--neon-silver);
+  border: 1px solid var(--neon-blue);
   border-radius: 20px;
   font-size: 12px;
   color: var(--neon-white);
-  background: rgba(18, 23, 32, 0.95);
-  box-shadow: 0 0 10px rgba(148, 163, 184, 0.2);
+  background: rgba(12, 22, 38, 0.95);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.25);
 }
 
 .dot-red {
@@ -115,9 +117,9 @@ h1 {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #0d1117;
-  border: 2px solid var(--neon-white);
-  box-shadow: 0 0 14px rgba(226, 232, 240, 0.4);
+  background: #0b1322;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 14px rgba(0, 183, 255, 0.45), 0 0 6px rgba(255, 255, 255, 0.25);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -133,7 +135,7 @@ h1 {
   height: 2px;
   background: var(--neon-white);
   border-radius: 2px;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(0, 183, 255, 0.9);
 }
 
 .menu-circle-btn:active {
@@ -143,7 +145,7 @@ h1 {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 4, 7, 0.82);
+  background: rgba(2, 5, 11, 0.82);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -162,9 +164,9 @@ h1 {
   width: 295px;
   max-width: 86vw;
   height: 100vh;
-  background: #0a0e14;
-  border-left: 2px solid var(--neon-silver);
-  box-shadow: -8px 0 30px rgba(148, 163, 184, 0.2);
+  background: #080e1a;
+  border-left: 2px solid var(--neon-blue);
+  box-shadow: -8px 0 30px rgba(0, 183, 255, 0.22);
   transform: translateX(100%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1200;
@@ -184,19 +186,19 @@ h1 {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-gray);
+  border-bottom: 1px solid var(--border-blue);
   margin-bottom: 6px;
 }
 
 .drawer-head span {
-  color: var(--neon-white);
+  color: var(--neon-blue);
   font-weight: bold;
   letter-spacing: 1px;
   font-size: 14px;
 }
 
 .close-drawer-btn {
-  background: #141922;
+  background: #121a29;
   border: 1px solid var(--neon-red);
   color: var(--neon-white);
   width: 32px;
@@ -210,27 +212,27 @@ h1 {
   background: var(--bg-neon-gray);
   color: var(--neon-white);
   border: 1px solid #475569;
-  border-left: 3px solid var(--neon-silver);
+  border-left: 3px solid var(--neon-blue);
   padding: 11px 13px;
   text-align: left;
   font-size: 14px;
   border-radius: 6px;
   cursor: pointer;
   transition: 0.2s;
-  box-shadow: 0 0 8px rgba(148, 163, 184, 0.12);
+  box-shadow: 0 0 8px rgba(0, 183, 255, 0.12);
 }
 
 .right-drawer button.nav-link:hover,
 .right-drawer button.nav-link.active-link {
-  background: #222a36;
-  border-color: var(--neon-white);
+  background: #17253b;
+  border-color: var(--neon-blue);
   border-left-color: var(--neon-red);
-  box-shadow: 0 0 12px rgba(226, 232, 240, 0.28);
+  box-shadow: 0 0 14px rgba(0, 183, 255, 0.3);
 }
 
 main {
   padding: 20px;
-  max-width: 1080px;
+  max-width: 1100px;
   margin: auto;
 }
 
@@ -244,49 +246,54 @@ section.active {
 
 h2 {
   color: var(--neon-white);
-  border-bottom: 1px solid var(--border-gray);
+  border-bottom: 1px solid var(--neon-blue);
   padding-bottom: 8px;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
+  text-shadow: 0 0 10px rgba(0, 183, 255, 0.28);
 }
 
 .card {
   background: var(--bg-card);
   padding: 18px;
   margin: 14px 0;
-  border: 1px solid #334155;
-  border-left: 4px solid var(--neon-silver);
+  border: 1px solid #2b3d59;
+  border-left: 4px solid var(--neon-blue);
   border-radius: 6px;
-  box-shadow: 0 0 14px rgba(148, 163, 184, 0.08);
+  box-shadow: 0 0 16px rgba(0, 183, 255, 0.1), 0 0 10px rgba(148, 163, 184, 0.08);
 }
 
-.card.alert-red {
+.card.accent-blue {
+  border-left: 4px solid var(--neon-blue);
+  animation: flickerBlueBorder 8s infinite;
+}
+
+.card.alert-red-thin {
   border-left: 4px solid var(--neon-red);
-  animation: flickerRedBorder 8s infinite;
+  box-shadow: 0 0 12px rgba(255, 46, 76, 0.22), 0 0 14px rgba(0, 183, 255, 0.12);
 }
 
 .section-divider {
   border: none;
-  border-top: 2px dashed var(--border-gray);
+  border-top: 2px dashed #38bdf8;
   margin: 28px 0;
-  opacity: 0.8;
+  opacity: 0.65;
 }
 
 .search-box {
   width: 100%;
   padding: 13px 14px;
   margin: 12px 0 10px;
-  background: #0b0f15;
+  background: #080e1a;
   color: var(--neon-white);
-  border: 1px solid var(--neon-silver);
+  border: 1px solid var(--neon-blue);
   border-radius: 6px;
   font-size: 16px;
   outline: none;
-  box-shadow: 0 0 12px rgba(148, 163, 184, 0.18);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.2);
 }
 
 .search-box:focus {
   border-color: var(--neon-white);
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 16px rgba(0, 183, 255, 0.35);
 }
 
 #scp-cards {
@@ -314,8 +321,8 @@ h2 {
 }
 
 .scp-class {
-  background: #080b0f;
-  border: 1px solid var(--border-gray);
+  background: #070c16;
+  border: 1px solid var(--neon-blue);
   color: var(--neon-white);
   padding: 4px 10px;
   border-radius: 4px;
@@ -323,25 +330,25 @@ h2 {
 }
 
 .btn {
-  background: #1e2631;
+  background: #122238;
   color: var(--neon-white);
-  border: 1px solid var(--neon-silver);
+  border: 1px solid var(--neon-blue);
   padding: 10px 14px;
   border-radius: 5px;
   font-size: 14px;
   cursor: pointer;
   align-self: flex-start;
-  box-shadow: 0 0 10px rgba(148, 163, 184, 0.15);
+  box-shadow: 0 0 10px rgba(0, 183, 255, 0.2);
 }
 
 .btn:hover {
-  background: #2c3746;
+  background: #1b3252;
   border-color: var(--neon-white);
 }
 
 .dossier {
-  background: #0e131b;
-  border: 1px solid var(--neon-silver);
+  background: #0b1220;
+  border: 1px solid var(--neon-blue);
   border-left: 5px solid var(--neon-red);
   padding: 20px;
   margin-top: 15px;
@@ -369,11 +376,11 @@ h2 {
 
 .org-box {
   background: var(--bg-neon-gray);
-  border: 1px solid var(--border-gray);
-  border-top: 2px solid var(--neon-white);
+  border: 1px solid #64748b;
+  border-top: 2px solid var(--neon-blue);
   padding: 14px;
   border-radius: 6px;
-  box-shadow: 0 0 12px rgba(148, 163, 184, 0.14);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.14), inset 0 0 10px rgba(148, 163, 184, 0.06);
 }
 
 .org-box h4 {
@@ -397,10 +404,10 @@ h2 {
 .blueprint-wrap {
   background: #ffffff;
   color: #0f172a;
-  border: 2px solid var(--neon-white);
+  border: 2px solid var(--neon-blue);
   border-radius: 6px;
   padding: 12px;
-  box-shadow: 0 0 20px rgba(226, 232, 240, 0.25);
+  box-shadow: 0 0 20px rgba(0, 183, 255, 0.25);
   overflow-x: auto;
 }
 
@@ -415,11 +422,11 @@ h2 {
 
 .legend-panel {
   background: var(--bg-neon-gray);
-  border: 1px solid var(--border-gray);
-  border-left: 4px solid var(--neon-red);
+  border: 1px solid #64748b;
+  border-left: 4px solid var(--neon-blue);
   border-radius: 6px;
   padding: 15px;
-  box-shadow: 0 0 14px rgba(148, 163, 184, 0.14);
+  box-shadow: 0 0 14px rgba(0, 183, 255, 0.16);
 }
 
 .legend-panel h3 {
@@ -452,21 +459,25 @@ h2 {
   border-radius: 3px;
 }
 
-/* Сірі неонові панелі для 16 розділів та окремих вкладок */
 .protocol-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
   gap: 14px;
   margin-top: 14px;
 }
 
 .protocol-box {
-  background: linear-gradient(180deg, #1b212b 0%, #10151c 100%);
+  background: linear-gradient(180deg, #1d2430 0%, #111620 100%);
   border: 1px solid #94a3b8;
-  border-left: 4px solid var(--neon-white);
-  box-shadow: 0 0 14px rgba(148, 163, 184, 0.22), inset 0 0 12px rgba(226, 232, 240, 0.06);
+  border-left: 4px solid var(--neon-blue);
+  box-shadow: 0 0 15px rgba(148, 163, 184, 0.24), 0 0 10px rgba(0, 183, 255, 0.18), inset 0 0 12px rgba(226, 232, 240, 0.06);
   border-radius: 6px;
   padding: 15px;
+}
+
+.protocol-box.red-trim {
+  border-left: 4px solid var(--neon-red);
+  box-shadow: 0 0 15px rgba(148, 163, 184, 0.22), 0 0 10px rgba(255, 46, 76, 0.18);
 }
 
 .protocol-box h4 {
@@ -474,7 +485,7 @@ h2 {
   color: var(--neon-white);
   font-size: 15px;
   letter-spacing: 0.4px;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  text-shadow: 0 0 8px rgba(0, 183, 255, 0.35), 0 0 4px rgba(255, 255, 255, 0.25);
 }
 
 .protocol-box ul {
@@ -497,8 +508,8 @@ h2 {
 
 .idea-pill {
   background: var(--bg-neon-gray);
-  border: 1px solid var(--border-gray);
-  border-left: 3px solid var(--neon-white);
+  border: 1px solid #64748b;
+  border-left: 3px solid var(--neon-blue);
   padding: 10px 12px;
   border-radius: 5px;
   font-size: 14px;
@@ -526,6 +537,7 @@ h2 {
     <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
   </div>
   <button class="nav-link active-link" data-sec="home" onclick="show('home')">Головна</button>
+  <button class="nav-link" data-sec="roles" onclick="show('roles')">Ролі (SCP:SL та Свої)</button>
   <button class="nav-link" data-sec="scp" onclick="show('scp')">Архів SCP</button>
   <button class="nav-link" data-sec="base" onclick="show('base')">База (2D Карта)</button>
   <button class="nav-link" data-sec="protocols" onclick="show('protocols')">Довідник (16 розділів)</button>
@@ -538,7 +550,7 @@ h2 {
 
 <header>
   <h1>NEON-SCP</h1>
-  <p class="sub-header">ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP • ОНОВЛЕНО (v4)</p>
+  <p class="sub-header">ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP • ОНОВЛЕНО (v5)</p>
   <div class="status-bar">
     <span class="dot-red"></span>
     <span>РЕЖИМ СЕКРЕТНОСТІ: АКТИВНИЙ</span>
@@ -549,11 +561,11 @@ h2 {
 <main>
 <section id="home" class="active">
   <h2>Вітаємо в NEON-SCP</h2>
-  <div class="card">
-    <p>Це закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Тут зібрані протоколи стримування, реєстр зареєстрованих аномалій, схема підземного комплексу, 16 розділів у три лінії кожен, окремі тематичні вкладки (рівні допуску, МОГ/СБ, відділи, амнезіаки та наукові дисципліни) та пропозиції.</p>
+  <div class="card accent-blue">
+    <p>Це закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Тут зібрані протоколи стримування, реєстр зареєстрованих аномалій, схема комплексу, окрема вкладка <strong>«Ролі (SCP:SL та Свої)»</strong> у три лінії, 16 розділів довідника, тематичні вкладки та пропозиції.</p>
   </div>
 
-  <div class="card alert-red">
+  <div class="card alert-red-thin">
     <h3 style="margin-top:0; color:#ffffff;">Про організацію NEON-SCP</h3>
     <p><strong>NEON-SCP</strong> — автономна міжнародна структура, створена для виявлення, ізоляції та глибокого вивчення явищ, які не вкладаються у звичні закони фізики чи біології. Ми поєднуємо польове реагування, інженерне стримування та фундаментальну науку, щоб захистити цивільний світ від неконтрольованих загроз.</p>
     <div class="org-grid">
@@ -596,6 +608,14 @@ h2 {
   <div id="classes-cards"></div>
 </section>
 
+<section id="roles">
+  <h2>Ролі — SCP:SL, ВВБ, Служба І, О5, МОГ та Свої (по 3 лінії)</h2>
+  <div class="card accent-blue">
+    <p>Повний список ролей у стилі <strong>SCP: Secret Laboratory</strong>, внутрішньої безпеки, керівництва, усіх підрозділів МОГ (включно з Альфа-1, Альфа-11, Епсілон-11 та іншими), господарчих ролей і власних авторських ролей у сірих неонових панелях — по 3 лінії у кожній картці.</p>
+    <div id="roles-container" class="protocol-grid"></div>
+  </div>
+</section>
+
 <section id="scp">
   <h2>Реєстр аномальних об'єктів NEON-SCP</h2>
   <div id="scp-list-view">
@@ -615,7 +635,7 @@ h2 {
 
   <div class="base-layout">
     <div class="blueprint-wrap">
-      <div class="blueprint-title">2D ПЛАН-СХЕМА КОМПЛЕКСУ NEON-SCP (ОНОВЛЕНО v4)</div>
+      <div class="blueprint-title">2D ПЛАН-СХЕМА КОМПЛЕКСУ NEON-SCP (ОНОВЛЕНО v5)</div>
       <svg viewBox="0 0 760 1040" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid #94a3b8; display:block;">
         <defs>
           <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -758,7 +778,7 @@ h2 {
     </div>
 
     <div class="legend-panel">
-      <h3>Пояснення зон та доповнень (v4)</h3>
+      <h3>Пояснення зон та доповнень (v5)</h3>
       <div class="legend-item">
         <span class="door-badge">ДВЕРІ / ШЛЮЗ</span> — жирна червона перемичка у стіні позначає вхід до кімнати або герметичний перехід у головний коридор.
       </div>
@@ -810,7 +830,7 @@ h2 {
           <li>Доступ до звітів випробувань і планів стримування під контролем керівництва.</li>
         </ul>
       </div>
-      <div class="protocol-box">
+      <div class="protocol-box red-trim">
         <h4>Рівні 4–5 (Керівництво / Вищий допуск)</h4>
         <ul>
           <li>Рівень 4: директори секторів, командири СБ/МОГ, регіональна стратегія та безпека.</li>
@@ -830,9 +850,9 @@ h2 {
       <div class="protocol-box">
         <h4>Ключові групи МОГ (MTF)</h4>
         <ul>
-          <li>Alpha-1 («Права рука»): спецпідрозділ прямого підпорядкування вищому командуванню.</li>
+          <li>Alpha-1 («Червона правиця») та Alpha-11: елітні, спец- і контрдиверсійні місії.</li>
           <li>Epsilon-11 («Дев'ятихвості лисиці»): зачистка й відновлення стримування після проривів.</li>
-          <li>Nu-7 («Молот вниз»): важка вогнева підтримка, техніка та великомасштабні загрози.</li>
+          <li>Nu-7 («Молоток»): важка вогнева підтримка, техніка та великомасштабні загрози.</li>
         </ul>
       </div>
       <div class="protocol-box">
@@ -843,7 +863,7 @@ h2 {
           <li>Захисні костюми й респіратори для біо-, хімічних та високотемпературних зон.</li>
         </ul>
       </div>
-      <div class="protocol-box">
+      <div class="protocol-box red-trim">
         <h4>Техніка МОГ і СБ</h4>
         <ul>
           <li>Броньовані позашляховики, вантажівки супроводу та мобільні командні пункти.</li>
@@ -863,7 +883,7 @@ h2 {
       <div class="protocol-box">
         <h4>Основні відділи</h4>
         <ul>
-          <li>Науково-дослідний відділ, відділ стримування та відділ безпеки.</li>
+          <li>Науково-дослідний відділ, відділ стримування, ВВБ, Служба І та відділ безпеки.</li>
           <li>Комітет з етики, архівно-інформаційна безпека й моніторинг Землі та інших організацій.</li>
           <li>Окремі хімічна, дослідницька та збройова лабораторії зі своїми входами.</li>
         </ul>
@@ -876,10 +896,10 @@ h2 {
           <li>Регіональні філії та винесені бази швидкого реагування.</li>
         </ul>
       </div>
-      <div class="protocol-box">
+      <div class="protocol-box red-trim">
         <h4>Внутрішні служби</h4>
         <ul>
-          <li>СБ, КПП, патрулювання коридорів, медична та інженерна служби.</li>
+          <li>СБ, ВВБ, Служба І, КПП, патрулювання коридорів, медична та інженерна служби.</li>
           <li>Допросні, туалети, прибиральник і кімната-мусорка під постійним порядком.</li>
           <li>Контроль стабілізаторів та гармат нагріву/охолодження у залах чорної діри.</li>
         </ul>
@@ -909,7 +929,7 @@ h2 {
           <li>Дозування визначає медичний персонал залежно від ситуації.</li>
         </ul>
       </div>
-      <div class="protocol-box">
+      <div class="protocol-box red-trim">
         <h4>Наукові дисципліни NEON-SCP</h4>
         <ul>
           <li>«Межа простору» — гравітація, викривлення середовища та просторові поля.</li>
@@ -924,8 +944,8 @@ h2 {
 <section id="ideas">
   <h2>Пропозиції</h2>
   <div class="card">
-    <p>Маєш ідею для нового SCP, сектора на карті або професії в організації?</p>
-    <textarea id="idea" placeholder="Опиши свою пропозицію..." style="width:100%;height:110px;background:#0b0f15;color:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:10px;font-size:15px;"></textarea>
+    <p>Маєш ідею для нового SCP, ролі, сектора на карті або професії в організації?</p>
+    <textarea id="idea" placeholder="Опиши свою пропозицію..." style="width:100%;height:110px;background:#080e1a;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:10px;font-size:15px;"></textarea>
     <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
       <button type="button" class="btn" onclick="saveIdea()">Зберегти пропозицію</button>
     </div>
@@ -935,6 +955,189 @@ h2 {
 </main>
 
 <script>
+const rolesList = [
+  {
+    title: "D-клас (Клас Д)",
+    lines: [
+      "Витратний персонал, що стартує в Легкій зоні утримання (LCZ).",
+      "Шукає картки доступу, пробивається крізь небезпеки та виходить на Поверхню.",
+      "Після втечі часто приєднується до Повстанців Хаосу або діє як ситуативний союзник."
+    ]
+  },
+  {
+    title: "Науковець (Scientist)",
+    lines: [
+      "Дослідник комплексу, який починає у LCZ з базовою карткою доступу.",
+      "Може рятувати D-клас, координувати дії або втікати самостійно для посилення МОГ.",
+      "Допомагає розбиратися з протоколами та виживати під час проривів."
+    ]
+  },
+  {
+    title: "Служба безпеки / СБ (Facility Guard)",
+    lines: [
+      "Охорона комплексу зі стартом у Важкій зоні або на переходах між зонами.",
+      "Озброєна легкою зброєю та карткою середнього рівня доступу.",
+      "Утримує периметр, стримує загрози й супроводжує науковців до евакуації."
+    ]
+  },
+  {
+    title: "ВВБ (Відділ внутрішньої безпеки / ISD)",
+    redTrim: true,
+    lines: [
+      "Прихований аудит і контррозвідка всередині комплексу NEON-SCP.",
+      "Виявляє шпигунів Хаосу, зрадників, порушників протоколів і підозрілих осіб.",
+      "Має право допитувати, перевіряти та жорстко припиняти саботаж."
+    ]
+  },
+  {
+    title: "Служба І (Служба розвідки / IA)",
+    lines: [
+      "Оперативна розвідка, аналітика та прихований збір інформації про загрози.",
+      "Відстежує рухи SCP, хаоситів і змінну обстановку в секторах.",
+      "Передає критичні дані командуванню, адміністрації та бойовим групам."
+    ]
+  },
+  {
+    title: "Адміністрація комплексу (Site Admin)",
+    redTrim: true,
+    lines: [
+      "Керівництво об'єкта з високим доступом до систем і протоколів безпеки.",
+      "Координує СБ, МОГ і персонал під час проривів, евакуації чи тривог.",
+      "Приймає ключові управлінські рішення щодо роботи всього комплексу."
+    ]
+  },
+  {
+    title: "Рада О5 (O5 Council)",
+    redTrim: true,
+    lines: [
+      "Найвищий таємний орган управління з максимальним рівнем доступу.",
+      "Стоїть над стандартними протоколами та діє за підтримки елітної охорони.",
+      "Ухвалює стратегічні й крайні рішення щодо долі сектора або всього об'єкта."
+    ]
+  },
+  {
+    title: "МОГ Епсілон-11 «Дев'ятихвості лисиці»",
+    lines: [
+      "Основна штурмова сила реагування на прориви утримання в SCP:SL.",
+      "Зачищає комплекс від небезпечних SCP та угруповань Повстанців Хаосу.",
+      "Супроводжує вцілілих науковців та стабілізує ситуацію в зонах."
+    ]
+  },
+  {
+    title: "МОГ Альфа-1 «Червона правиця»",
+    redTrim: true,
+    lines: [
+      "Особиста елітна гвардія Ради О5 для найсекретніших завдань.",
+      "Придушує бунти, витоки інформації та прямі загрози вищому керівництву.",
+      "Діє жорстко, злагоджено та без зайвих компромісів."
+    ]
+  },
+  {
+    title: "МОГ Альфа-11 (Кастом / Спецпідрозділ)",
+    lines: [
+      "Спеціалізований загін швидкого реагування з розширених і кастомних збірок.",
+      "Орієнтований на жорстку зачистку проривів і протидію нестандартним загрозам.",
+      "Поєднує мобільність, вогневу міць і прикриття ключових точок комплексу."
+    ]
+  },
+  {
+    title: "МОГ Бета-7 «Капелюшники»",
+    lines: [
+      "Експерти з біологічних, хімічних та інфекційних аномальних загроз.",
+      "Працюють у захисному спорядженні при зараженнях і токсичних викидах.",
+      "Локалізують біоагенти та утримують небезпечні осередки."
+    ]
+  },
+  {
+    title: "МОГ Гамма-6 «Корм для риб»",
+    lines: [
+      "Підрозділ для водних, глибинних і амфібійних аномалій.",
+      "Працює у затоплених, прибережних і підземних водних секторах.",
+      "Знешкоджує хижі та аномальні водні сутності."
+    ]
+  },
+  {
+    title: "МОГ Дельта-5 «Фронтовики»",
+    lines: [
+      "Швидкі мобільні групи перехоплення на поверхні та в перехідних зонах.",
+      "Оперативно виходять на слід утікачів і диверсійних груп Хаосу.",
+      "Перекривають маршрути відходу та тримають зовнішній периметр."
+    ]
+  },
+  {
+    title: "МОГ Зета-9 «Щуролови»",
+    lines: [
+      "Фахівці з підземних тунелів, лабіринтів і змінюваних просторів.",
+      "Розвідують неевклідові та нестабільні геометрії комплексу.",
+      "Діють обережно в умовах втрати орієнтирів і просторових пасток."
+    ]
+  },
+  {
+    title: "МОГ Ета-10 «Не бачу зла»",
+    lines: [
+      "Загін проти візуальних, зорових і когнітивних аномалій.",
+      "Вміє діяти без прямого зорового контакту з небезпечними об'єктами.",
+      "Застосовує спеціальні візори, тактику та протоколи спостереження."
+    ]
+  },
+  {
+    title: "МОГ Йота-10, Каппа-10 та Мю-4",
+    lines: [
+      "Йота-10: взаємодія з силовими структурами та прикриття операцій.",
+      "Каппа-10: боротьба з аномальним кодом, вірусами та цифровими загрозами.",
+      "Мю-4: пошук і нейтралізація аномальних мереж і каналів зв'язку."
+    ]
+  },
+  {
+    title: "МОГ Лямбда-12, Ню-7 та Омікрон-7",
+    lines: [
+      "Лямбда-12: жорстке стримування та усунення небезпечних гуманоїдів.",
+      "Ню-7: важка армійська підтримка, техніка й масштабні штурми.",
+      "Омікрон-7: нейтралізація хімічних, газових і токсичних аномалій."
+    ]
+  },
+  {
+    title: "МОГ Пі-1, Ро-9, Сигма-3 та Тау-5",
+    lines: [
+      "Пі-1 та Сигма-3: міські операції та вилучення аномальних текстів/архівів.",
+      "Ро-9: кібербезпека, комп'ютерні аномалії та злам систем.",
+      "Тау-5: кіборг-оперативники з високою живучістю та синхронізованим боєм."
+    ]
+  },
+  {
+    title: "МОГ Фі-2, Хі-7, Псі-7 та Омега-0",
+    lines: [
+      "Фі-2 та Хі-7: полювання на хижі аномалії, інженерні бар'єри та укріплення.",
+      "Псі-7: аномальні будівлі, кімнати та просторові спотворення.",
+      "Омега-0: цифрові сліди й протидія інформаційно-меметичним загрозам."
+    ]
+  },
+  {
+    title: "Прибиральник та Технічний персонал",
+    lines: [
+      "Прибиральник: господарчий працівник, який підтримує чистоту навіть під час хаосу.",
+      "Інженер / Технік: обслуговує генератори, живлення, шлюзи та камери.",
+      "Незамінний у RP-сценаріях, ремонті систем і нейтральних ситуаціях."
+    ]
+  },
+  {
+    title: "Свої ролі: «Сміттєвий» і Диспетчер",
+    lines: [
+      "«Сміттєвий» (Нейтрал): збирає кинуті картки, зброю й лут для власної перемоги.",
+      "Диспетчер евакуації: координує виживаючих через зв'язок і попереджує про загрози.",
+      "Додають непередбачуваності та живої взаємодії між усіма гравцями."
+    ]
+  },
+  {
+    title: "Свої ролі: Кулібін Хаосу, Медик і Кріт",
+    lines: [
+      "Кулібін Хаосу: модифікує знахідки, обходить блокування та ставить пастки.",
+      "Польовий медик: лікує поранених, тримає загін у бою та укладає союзи.",
+      "Кріт / Інформатор: діє під прикриттям і в потрібний мить перевертає раунд."
+    ]
+  }
+];
+
 const scpObjects = [
   {
     code: "SCP-001",
@@ -1108,8 +1311,8 @@ const extraSections = [
   {
     title: "6. Список МОГ",
     lines: [
-      "Alpha-1 («Права рука») та Epsilon-11 («Дев'ятихвості лисиці») для спецзавдань і зачисток.",
-      "Nu-7 («Молот вниз») для важкої підтримки, бронетехніки й великих загроз.",
+      "Alpha-1, Alpha-11 та Epsilon-11 («Дев'ятихвості лисиці») для спецзавдань і зачисток.",
+      "Nu-7 («Молоток») для важкої підтримки, бронетехніки й великих загроз.",
       "Спецгрупи для біо-, хімічних, цифрових і просторово-часових інцидентів."
     ]
   },
@@ -1125,8 +1328,8 @@ const extraSections = [
     title: "8. Техніка МОГ і СБ",
     lines: [
       "Броньовані позашляховики, вантажівки супроводу й мобільні командні пункти.",
-      "Спецтранспорт для перевезення камер утримання та важкого обладнання.",
-      "Дрони розвідки, сканери периметра й системи блокування в'їздів."
+      "Спецтранспорт для перевезення герметичних камер і важких стабілізаторів.",
+      "Дрони розвідки, сканери периметра й системи блокування під'їздів."
     ]
   },
   {
@@ -1140,7 +1343,7 @@ const extraSections = [
   {
     title: "10. Персоналії",
     lines: [
-      "Керівники секторів, головні науковці, командири СБ і МОГ та інженери.",
+      "Рада О5, адміністрація, ВВБ, Служба І, головні науковці, командири СБ і МОГ.",
       "Оператори моніторингу Землі й інших організацій, медики та техніки.",
       "Персонал F, суб'єкти класу D і чергові зміни кімнати управління."
     ]
@@ -1148,7 +1351,7 @@ const extraSections = [
   {
     title: "11. Внутрішні служби",
     lines: [
-      "Служба безпеки, пропускний режим КПП та патрулювання коридорів.",
+      "Служба безпеки, ВВБ, Служба І, пропускний режим КПП та патрулювання коридорів.",
       "Інженерна, медична, господарська служби й прибиральний блок.",
       "Контроль складів, бункера, кімнати-мусорки, туалетів і допросних."
     ]
@@ -1207,6 +1410,18 @@ function toggleDrawer(open) {
   }
 }
 
+function renderRoles() {
+  const container = document.getElementById('roles-container');
+  container.innerHTML = rolesList.map(r => `
+    <div class="protocol-box ${r.redTrim ? 'red-trim' : ''}">
+      <h4>${r.title}</h4>
+      <ul>
+        ${r.lines.map(line => `<li>${line}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
 function renderScpList() {
   const container = document.getElementById('scp-cards');
   const searchInput = document.getElementById('scp-search');
@@ -1254,8 +1469,8 @@ function renderClasses() {
 
 function renderExtraSections() {
   const container = document.getElementById('extra-sections-container');
-  container.innerHTML = extraSections.map(sec => `
-    <div class="protocol-box">
+  container.innerHTML = extraSections.map((sec, idx) => `
+    <div class="protocol-box ${idx % 4 === 3 ? 'red-trim' : ''}">
       <h4>${sec.title}</h4>
       <ul>
         ${sec.lines.map(line => `<li>${line}</li>`).join('')}
@@ -1308,6 +1523,7 @@ function saveIdea() {
 
 document.getElementById('scp-search').addEventListener('input', renderScpList);
 
+renderRoles();
 renderScpList();
 renderClasses();
 renderExtraSections();
