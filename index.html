@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -18,7 +17,7 @@ header {
   text-align: center;
   border-bottom: 3px solid #00aaff;
 }
-h1 { color: #00aaff; }
+h1 { color: #00aaff; margin-bottom: 8px; }
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -31,6 +30,7 @@ nav button {
   border: none;
   padding: 15px;
   font-size: 16px;
+  cursor: pointer;
 }
 nav button:hover { background: #0077aa; }
 main { padding: 22px; max-width: 850px; margin: auto; }
@@ -41,6 +41,54 @@ section.active { display: block; }
   padding: 18px;
   margin: 15px 0;
   border-left: 4px solid #00aaff;
+  border-radius: 4px;
+}
+.scp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.scp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.scp-code {
+  color: #00aaff;
+  font-weight: bold;
+  font-size: 18px;
+}
+.scp-class {
+  background: #101419;
+  border: 1px solid #00aaff;
+  color: #7ad3ff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.btn {
+  background: #0077aa;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.btn:hover { background: #0099dd; }
+.dossier {
+  background: #171f28;
+  border: 1px solid #00aaff;
+  border-left: 5px solid #00aaff;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 4px;
+}
+.dossier p {
+  line-height: 1.5;
 }
 </style>
 </head>
@@ -69,12 +117,13 @@ section.active { display: block; }
 
 <section id="scp">
 <h2>Архів SCP</h2>
-<div class="card">SCP-000 — Сутність</div>
-<div class="card">SCP-002 — Selflock</div>
-<div class="card">SCP-003 — Selflock</div>
-<div class="card">SCP-004 — Deadly Sun</div>
-<div class="card">SCP-005 — Chronos</div>
-<div class="card">SCP-013 — Bliss Stone</div>
+<div id="scp-list-view">
+  <div id="scp-cards"></div>
+</div>
+<div id="scp-dossier-view" style="display: none;">
+  <button class="btn" onclick="closeDossier()">← Назад до списку SCP</button>
+  <div id="scp-dossier-content" class="dossier"></div>
+</div>
 </section>
 
 <section id="base">
@@ -96,11 +145,131 @@ section.active { display: block; }
 </main>
 
 <script>
+const scpObjects = [
+  {
+    code: "SCP-000",
+    title: "Невідома сутність",
+    cls: "Не визначено",
+    desc: "Таємнича аномальна сутність. Її властивості поки не розкриті."
+  },
+  {
+    code: "SCP-001",
+    title: "Запис в архіві",
+    cls: "Не визначено",
+    desc: "Статус об'єкта наразі не визначений."
+  },
+  {
+    code: "SCP-002",
+    title: "Selflock",
+    cls: "Не визначено",
+    desc: "Істота з четвертого світу. Належить до групи сутностей, пов'язаних із четвертим і п'ятим світами."
+  },
+  {
+    code: "SCP-003",
+    title: "Selflock",
+    cls: "Не визначено",
+    desc: "Істота з п'ятого світу. Також належить до групи Selflock."
+  },
+  {
+    code: "SCP-004",
+    title: "Deadly Sun",
+    cls: "Ghost",
+    desc: "Раніше мав клас Deadly Sun, після зміни статусу отримав клас Ghost. Пов'язаний із надзвичайно небезпечним аномальним явищем."
+  },
+  {
+    code: "SCP-005",
+    title: "Chronos",
+    cls: "Omega",
+    desc: "Аномальний об'єкт, пов'язаний із Chronos та Omega. Має особливий статус Omega."
+  },
+  {
+    code: "SCP-006",
+    title: "Смертельний стілець",
+    cls: "Не визначено",
+    desc: "Аномальний стілець із небезпечними властивостями."
+  },
+  {
+    code: "SCP-007",
+    title: "Інтернет-дані",
+    cls: "Не визначено",
+    desc: "Аномалія, пов'язана з інтернет-даними."
+  },
+  {
+    code: "SCP-008",
+    title: "Об'єкт SCP-008",
+    cls: "Euclid",
+    desc: "Клас Euclid. Детальний опис поки не зберігся."
+  },
+  {
+    code: "SCP-009",
+    title: "Маска хакера",
+    cls: "Не визначено",
+    desc: "Аномальна маска, пов'язана з хакерською тематикою."
+  },
+  {
+    code: "SCP-010-A/B",
+    title: "Архівні записи SCP-010-A/B",
+    cls: "Не визначено",
+    desc: "Номери присутні в архіві, але описи та класи поки не відновлені."
+  },
+  {
+    code: "SCP-013",
+    title: "Камінь блаженства (Bliss Stone)",
+    cls: "Euclid",
+    desc: "Аномальний камінь, клас Euclid."
+  },
+  {
+    code: "SCP-015",
+    title: "Кристал наказу",
+    cls: "Euclid",
+    desc: "Іспанський кристал, який змушує людину виконувати зрозумілі їй словесні накази, якщо вона тримає його поруч і дивиться на нього. Клас Euclid."
+  },
+  {
+    code: "SCP-016",
+    title: "Лялька Анабель",
+    cls: "Keter",
+    desc: "Лялька Raggedy Ann, із якою пов'язують незрозумілі рухи, звуки та перешкоди на камерах. Зберігається в окремому прозорому «Ляльковому сейфі». Клас Keter."
+  }
+];
+
+function renderScpList() {
+  const container = document.getElementById('scp-cards');
+  container.innerHTML = scpObjects.map((item, index) => `
+    <div class="card scp-item">
+      <div class="scp-header">
+        <span class="scp-code">${item.code} — ${item.title}</span>
+        <span class="scp-class">Клас: ${item.cls}</span>
+      </div>
+      <button class="btn" onclick="openDossier(${index})">Відкрити вкладку / досьє</button>
+    </div>
+  `).join('');
+}
+
+function openDossier(index) {
+  const item = scpObjects[index];
+  document.getElementById('scp-list-view').style.display = 'none';
+  document.getElementById('scp-dossier-content').innerHTML = `
+    <h3>${item.code} — ${item.title}</h3>
+    <p><strong>Клас об'єкта:</strong> ${item.cls}</p>
+    <p><strong>Опис:</strong> ${item.desc}</p>
+  `;
+  document.getElementById('scp-dossier-view').style.display = 'block';
+}
+
+function closeDossier() {
+  document.getElementById('scp-dossier-view').style.display = 'none';
+  document.getElementById('scp-list-view').style.display = 'block';
+}
+
 function show(id) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  if (id === 'scp') {
+    closeDossier();
+  }
 }
+
+renderScpList();
 </script>
 </body>
 </html>
-
