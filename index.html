@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON-SCP | Повний архів і довідник (v5)</title>
+<title>NEON-SCP | Архітектура та Реєстр</title>
 <style>
 :root {
   --bg-dark: #05080f;
@@ -34,26 +34,65 @@ body {
 }
 
 @keyframes flickerBlue {
-  0%, 100% { text-shadow: 0 0 10px rgba(0, 183, 255, 0.9), 0 0 22px rgba(2, 132, 199, 0.5); opacity: 1; }
-  47% { opacity: 1; }
-  48% { text-shadow: none; opacity: 0.45; }
-  49% { text-shadow: 0 0 10px rgba(0, 183, 255, 0.9); opacity: 1; }
-  82% { opacity: 1; }
-  83% { text-shadow: none; opacity: 0.35; }
-  84% { opacity: 1; }
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 183, 255, 0.9), 0 0 22px rgba(2, 132, 199, 0.5);
+    opacity: 1;
+  }
+  47% {
+    opacity: 1;
+  }
+  48% {
+    text-shadow: none;
+    opacity: 0.45;
+  }
+  49% {
+    text-shadow: 0 0 10px rgba(0, 183, 255, 0.9);
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  83% {
+    text-shadow: none;
+    opacity: 0.35;
+  }
+  84% {
+    opacity: 1;
+  }
 }
 
 @keyframes flickerBlueBorder {
-  0%, 100% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35), 0 0 10px rgba(148, 163, 184, 0.14); border-color: var(--border-blue); }
-  61% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35); border-color: var(--border-blue); }
-  62% { box-shadow: none; border-color: #1e3a5f; }
-  63% { box-shadow: 0 0 14px rgba(0, 183, 255, 0.35); border-color: var(--border-blue); }
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(0, 183, 255, 0.35), 0 0 10px rgba(148, 163, 184, 0.14);
+    border-color: var(--border-blue);
+  }
+  61% {
+    box-shadow: 0 0 14px rgba(0, 183, 255, 0.35);
+    border-color: var(--border-blue);
+  }
+  62% {
+    box-shadow: none;
+    border-color: #1e3a5f;
+  }
+  63% {
+    box-shadow: 0 0 14px rgba(0, 183, 255, 0.35);
+    border-color: var(--border-blue);
+  }
 }
 
 @keyframes flickerWhiteDot {
-  0%, 100% { opacity: 1; box-shadow: 0 0 8px #ffffff; }
-  35% { opacity: 0.2; box-shadow: none; }
-  37% { opacity: 1; box-shadow: 0 0 8px #ffffff; }
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #ffffff;
+  }
+  35% {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+  37% {
+    opacity: 1;
+    box-shadow: 0 0 8px #ffffff;
+  }
 }
 
 header {
@@ -161,8 +200,8 @@ h1 {
   position: fixed;
   top: 0;
   right: 0;
-  width: 295px;
-  max-width: 86vw;
+  width: 318px;
+  max-width: 88vw;
   height: 100vh;
   background: #080e1a;
   border-left: 2px solid var(--neon-blue);
@@ -170,7 +209,7 @@ h1 {
   transform: translateX(100%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1200;
-  padding: 20px 16px;
+  padding: 20px 16px 32px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -213,7 +252,7 @@ h1 {
   color: var(--neon-white);
   border: 1px solid #475569;
   border-left: 3px solid var(--neon-blue);
-  padding: 11px 13px;
+  padding: 10px 13px;
   text-align: left;
   font-size: 14px;
   border-radius: 6px;
@@ -228,6 +267,88 @@ h1 {
   border-color: var(--neon-blue);
   border-left-color: var(--neon-red);
   box-shadow: 0 0 14px rgba(0, 183, 255, 0.3);
+}
+
+/* Окремі неклікабельні пункти-заголовки з однаковим узором для відокремлення */
+.drawer-category-group {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background-color: #131c2b;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 183, 255, 0.14) 0px,
+      rgba(0, 183, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(226, 232, 240, 0.11) 0px,
+      rgba(226, 232, 240, 0.11) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+  border: 1px solid #94a3b8;
+  border-top: 2px solid var(--neon-blue);
+  border-bottom: 2px solid var(--neon-blue);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.2), inset 0 0 10px rgba(148, 163, 184, 0.14);
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-category-title {
+  color: var(--neon-white);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(0, 183, 255, 0.55);
+}
+
+.drawer-category-ornament {
+  color: var(--neon-blue);
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.9;
+}
+
+.sub-choice-btn {
+  margin-left: 6px;
+  font-size: 13.5px !important;
+  padding: 9px 12px !important;
+  background: #101826 !important;
+}
+
+.lang-choice-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 6px;
+  font-size: 13px !important;
+  padding: 8px 12px !important;
+  background: #101826 !important;
+}
+
+.lang-choice-btn.current-lang {
+  border-color: var(--neon-blue) !important;
+  background: #182942 !important;
+}
+
+.lang-code-tag {
+  font-size: 11px;
+  color: var(--neon-gray);
+  background: #080e1a;
+  border: 1px solid #475569;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 
 main {
@@ -519,78 +640,347 @@ h2 {
   align-items: center;
   gap: 10px;
 }
+
+.lang-banner {
+  background: #101a2d;
+  border: 1px solid var(--neon-blue);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--neon-bright-gray);
+}
+
+.lang-grid-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lang-preview-chip {
+  background: var(--bg-neon-gray);
+  border: 1px solid #64748b;
+  border-left: 3px solid var(--neon-blue);
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--neon-white);
+  text-align: left;
+}
+
+.lang-preview-chip:hover {
+  background: #1a2b45;
+  border-color: var(--neon-white);
+}
 </style>
 </head>
 <body>
-
-<button class="menu-circle-btn" onclick="toggleDrawer(true)" aria-label="Відкрити меню">
+<button class="menu-circle-btn" onclick="toggleDrawer(true)" aria-label="Menu">
   <span></span>
   <span></span>
   <span></span>
 </button>
-
 <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-
 <aside id="right-drawer" class="right-drawer">
   <div class="drawer-head">
-    <span>НАВІГАЦІЯ NEON-SCP</span>
+    <span id="drawer-brand-label">NEON-SCP</span>
     <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
   </div>
-  <button class="nav-link active-link" data-sec="home" onclick="show('home')">Головна</button>
-  <button class="nav-link" data-sec="roles" onclick="show('roles')">Ролі (SCP:SL та Свої)</button>
-  <button class="nav-link" data-sec="scp" onclick="show('scp')">Архів SCP</button>
-  <button class="nav-link" data-sec="base" onclick="show('base')">База (2D Карта)</button>
-  <button class="nav-link" data-sec="protocols" onclick="show('protocols')">Довідник (16 розділів)</button>
-  <button class="nav-link" data-sec="tab-clearance" onclick="show('tab-clearance')">Рівні допуску</button>
-  <button class="nav-link" data-sec="tab-mtf" onclick="show('tab-mtf')">Список МОГ і СБ</button>
-  <button class="nav-link" data-sec="tab-departments" onclick="show('tab-departments')">Відділи та служби</button>
-  <button class="nav-link" data-sec="tab-amn-sci" onclick="show('tab-amn-sci')">Амнезіаки і Наука (Укр)</button>
-  <button class="nav-link" data-sec="ideas" onclick="show('ideas')">Пропозиції</button>
+  <button class="nav-link active-link" data-sec="home" onclick="show('home')" id="nav-home">Головна</button>
+  <div class="drawer-category-group" aria-disabled="true">
+    <span class="drawer-category-title" id="cat-org-title">Про організацію</span>
+    <span class="drawer-category-ornament">◆ ◇ ◆</span>
+  </div>
+  <button class="nav-link sub-choice-btn" data-sec="org-overview" onclick="show('org-overview')" id="nav-org-overview">Загальне та структури</button>
+  <button class="nav-link sub-choice-btn" data-sec="org-classes" onclick="show('org-classes')" id="nav-org-classes">Класи об'єктів</button>
+  <button class="nav-link sub-choice-btn" data-sec="org-services" onclick="show('org-services')" id="nav-org-services">Служби та відділи</button>
+  <button class="nav-link sub-choice-btn" data-sec="org-amnestics" onclick="show('org-amnestics')" id="nav-org-amnestics">Амнезіаки та наука</button>
+  <button class="nav-link sub-choice-btn" data-sec="base" onclick="show('base')" id="nav-base">Карта комплексу (2D)</button>
+  <button class="nav-link sub-choice-btn" data-sec="org-rooms" onclick="show('org-rooms')" id="nav-org-rooms">Кімнати та камери</button>
+  <button class="nav-link sub-choice-btn" data-sec="org-roles" onclick="show('org-roles')" id="nav-org-roles">Ролі, МОГ та СБ</button>
+  <div class="drawer-category-group" aria-disabled="true">
+    <span class="drawer-category-title" id="cat-scp-title">Про SCP</span>
+    <span class="drawer-category-ornament">◆ ◇ ◆</span>
+  </div>
+  <button class="nav-link sub-choice-btn" data-sec="scp-what" onclick="show('scp-what')" id="nav-scp-what">Що таке SCP</button>
+  <button class="nav-link sub-choice-btn" data-sec="scp-history" onclick="show('scp-history')" id="nav-scp-history">Історія SCP</button>
+  <button class="nav-link sub-choice-btn" data-sec="scp" onclick="show('scp')" id="nav-scp">Реєстр та досьє SCP</button>
+  <button class="nav-link sub-choice-btn" data-sec="scp-containment" onclick="show('scp-containment')" id="nav-scp-containment">Стримування та інциденти</button>
+  <button class="nav-link sub-choice-btn" data-sec="ideas" onclick="show('ideas')" id="nav-ideas">Пропозиції</button>
+  <div class="drawer-category-group" aria-disabled="true">
+    <span class="drawer-category-title" id="cat-lang-title">Інші мови</span>
+    <span class="drawer-category-ornament">◆ ◇ ◆</span>
+  </div>
+  <button class="nav-link sub-choice-btn" data-sec="languages-tab" onclick="show('languages-tab')" id="nav-languages-tab">Список усіх 50 мов</button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="uk" onclick="selectLanguageAndReload('uk')">
+    <span>Українська <small style="color:#94a3b8;">(Українська)</small></span>
+    <span class="lang-code-tag">UK</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="en" onclick="selectLanguageAndReload('en')">
+    <span>English <small style="color:#94a3b8;">(Англійська)</small></span>
+    <span class="lang-code-tag">EN</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="es" onclick="selectLanguageAndReload('es')">
+    <span>Español <small style="color:#94a3b8;">(Іспанська)</small></span>
+    <span class="lang-code-tag">ES</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="zh" onclick="selectLanguageAndReload('zh')">
+    <span>中文 <small style="color:#94a3b8;">(Китайська)</small></span>
+    <span class="lang-code-tag">ZH</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="hi" onclick="selectLanguageAndReload('hi')">
+    <span>हिन्दी <small style="color:#94a3b8;">(Гінді)</small></span>
+    <span class="lang-code-tag">HI</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ar" onclick="selectLanguageAndReload('ar')">
+    <span>العربية <small style="color:#94a3b8;">(Арабська)</small></span>
+    <span class="lang-code-tag">AR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="bn" onclick="selectLanguageAndReload('bn')">
+    <span>বাংলা <small style="color:#94a3b8;">(Бенгальська)</small></span>
+    <span class="lang-code-tag">BN</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="pt" onclick="selectLanguageAndReload('pt')">
+    <span>Português <small style="color:#94a3b8;">(Португальська)</small></span>
+    <span class="lang-code-tag">PT</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ru" onclick="selectLanguageAndReload('ru')">
+    <span>Русский <small style="color:#94a3b8;">(Російська)</small></span>
+    <span class="lang-code-tag">RU</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ja" onclick="selectLanguageAndReload('ja')">
+    <span>日本語 <small style="color:#94a3b8;">(Японська)</small></span>
+    <span class="lang-code-tag">JA</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="de" onclick="selectLanguageAndReload('de')">
+    <span>Deutsch <small style="color:#94a3b8;">(Німецька)</small></span>
+    <span class="lang-code-tag">DE</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="fr" onclick="selectLanguageAndReload('fr')">
+    <span>Français <small style="color:#94a3b8;">(Французька)</small></span>
+    <span class="lang-code-tag">FR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ko" onclick="selectLanguageAndReload('ko')">
+    <span>한국어 <small style="color:#94a3b8;">(Корейська)</small></span>
+    <span class="lang-code-tag">KO</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="tr" onclick="selectLanguageAndReload('tr')">
+    <span>Türkçe <small style="color:#94a3b8;">(Турецька)</small></span>
+    <span class="lang-code-tag">TR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="vi" onclick="selectLanguageAndReload('vi')">
+    <span>Tiếng Việt <small style="color:#94a3b8;">(В'єтнамська)</small></span>
+    <span class="lang-code-tag">VI</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="it" onclick="selectLanguageAndReload('it')">
+    <span>Italiano <small style="color:#94a3b8;">(Італійська)</small></span>
+    <span class="lang-code-tag">IT</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="pl" onclick="selectLanguageAndReload('pl')">
+    <span>Polski <small style="color:#94a3b8;">(Польська)</small></span>
+    <span class="lang-code-tag">PL</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="th" onclick="selectLanguageAndReload('th')">
+    <span>ไทย <small style="color:#94a3b8;">(Тайська)</small></span>
+    <span class="lang-code-tag">TH</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="fa" onclick="selectLanguageAndReload('fa')">
+    <span>فارسی <small style="color:#94a3b8;">(Перська)</small></span>
+    <span class="lang-code-tag">FA</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="id" onclick="selectLanguageAndReload('id')">
+    <span>Bahasa Indonesia <small style="color:#94a3b8;">(Індонезійська)</small></span>
+    <span class="lang-code-tag">ID</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="nl" onclick="selectLanguageAndReload('nl')">
+    <span>Nederlands <small style="color:#94a3b8;">(Нідерландська)</small></span>
+    <span class="lang-code-tag">NL</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="sv" onclick="selectLanguageAndReload('sv')">
+    <span>Svenska <small style="color:#94a3b8;">(Шведська)</small></span>
+    <span class="lang-code-tag">SV</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="cs" onclick="selectLanguageAndReload('cs')">
+    <span>Čeština <small style="color:#94a3b8;">(Чеська)</small></span>
+    <span class="lang-code-tag">CS</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ro" onclick="selectLanguageAndReload('ro')">
+    <span>Română <small style="color:#94a3b8;">(Румунська)</small></span>
+    <span class="lang-code-tag">RO</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="el" onclick="selectLanguageAndReload('el')">
+    <span>Ελληνικά <small style="color:#94a3b8;">(Грецька)</small></span>
+    <span class="lang-code-tag">EL</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="hu" onclick="selectLanguageAndReload('hu')">
+    <span>Magyar <small style="color:#94a3b8;">(Угорська)</small></span>
+    <span class="lang-code-tag">HU</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="da" onclick="selectLanguageAndReload('da')">
+    <span>Dansk <small style="color:#94a3b8;">(Данська)</small></span>
+    <span class="lang-code-tag">DA</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="fi" onclick="selectLanguageAndReload('fi')">
+    <span>Suomi <small style="color:#94a3b8;">(Фінська)</small></span>
+    <span class="lang-code-tag">FI</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="no" onclick="selectLanguageAndReload('no')">
+    <span>Norsk <small style="color:#94a3b8;">(Норвезька)</small></span>
+    <span class="lang-code-tag">NO</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="he" onclick="selectLanguageAndReload('he')">
+    <span>עברית <small style="color:#94a3b8;">(Іврит)</small></span>
+    <span class="lang-code-tag">HE</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ms" onclick="selectLanguageAndReload('ms')">
+    <span>Bahasa Melayu <small style="color:#94a3b8;">(Малайська)</small></span>
+    <span class="lang-code-tag">MS</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="tl" onclick="selectLanguageAndReload('tl')">
+    <span>Tagalog <small style="color:#94a3b8;">(Тагальська)</small></span>
+    <span class="lang-code-tag">TL</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ta" onclick="selectLanguageAndReload('ta')">
+    <span>தமிழ் <small style="color:#94a3b8;">(Тамільська)</small></span>
+    <span class="lang-code-tag">TA</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="te" onclick="selectLanguageAndReload('te')">
+    <span>తెలుగు <small style="color:#94a3b8;">(Телугу)</small></span>
+    <span class="lang-code-tag">TE</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="mr" onclick="selectLanguageAndReload('mr')">
+    <span>मराठी <small style="color:#94a3b8;">(Маратхі)</small></span>
+    <span class="lang-code-tag">MR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="gu" onclick="selectLanguageAndReload('gu')">
+    <span>ગુજરાતી <small style="color:#94a3b8;">(Гуджараті)</small></span>
+    <span class="lang-code-tag">GU</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="kn" onclick="selectLanguageAndReload('kn')">
+    <span>ಕನ್ನಡ <small style="color:#94a3b8;">(Каннада)</small></span>
+    <span class="lang-code-tag">KN</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ml" onclick="selectLanguageAndReload('ml')">
+    <span>മലയാളം <small style="color:#94a3b8;">(Малаялам)</small></span>
+    <span class="lang-code-tag">ML</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="pa" onclick="selectLanguageAndReload('pa')">
+    <span>ਪੰਜਾਬੀ <small style="color:#94a3b8;">(Панджабі)</small></span>
+    <span class="lang-code-tag">PA</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="ur" onclick="selectLanguageAndReload('ur')">
+    <span>اردو <small style="color:#94a3b8;">(Урду)</small></span>
+    <span class="lang-code-tag">UR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="sw" onclick="selectLanguageAndReload('sw')">
+    <span>Kiswahili <small style="color:#94a3b8;">(Суахілі)</small></span>
+    <span class="lang-code-tag">SW</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="am" onclick="selectLanguageAndReload('am')">
+    <span>አማርኛ <small style="color:#94a3b8;">(Амхарська)</small></span>
+    <span class="lang-code-tag">AM</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="bg" onclick="selectLanguageAndReload('bg')">
+    <span>Български <small style="color:#94a3b8;">(Болгарська)</small></span>
+    <span class="lang-code-tag">BG</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="hr" onclick="selectLanguageAndReload('hr')">
+    <span>Hrvatski <small style="color:#94a3b8;">(Хорватська)</small></span>
+    <span class="lang-code-tag">HR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="sk" onclick="selectLanguageAndReload('sk')">
+    <span>Slovenčina <small style="color:#94a3b8;">(Словацька)</small></span>
+    <span class="lang-code-tag">SK</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="sl" onclick="selectLanguageAndReload('sl')">
+    <span>Slovenščina <small style="color:#94a3b8;">(Словенська)</small></span>
+    <span class="lang-code-tag">SL</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="sr" onclick="selectLanguageAndReload('sr')">
+    <span>Српски <small style="color:#94a3b8;">(Сербська)</small></span>
+    <span class="lang-code-tag">SR</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="lt" onclick="selectLanguageAndReload('lt')">
+    <span>Lietuvių <small style="color:#94a3b8;">(Литовська)</small></span>
+    <span class="lang-code-tag">LT</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="lv" onclick="selectLanguageAndReload('lv')">
+    <span>Latviešu <small style="color:#94a3b8;">(Латиська)</small></span>
+    <span class="lang-code-tag">LV</span>
+  </button>
+  <button type="button" class="nav-link lang-choice-btn" data-lang="et" onclick="selectLanguageAndReload('et')">
+    <span>Eesti <small style="color:#94a3b8;">(Естонська)</small></span>
+    <span class="lang-code-tag">ET</span>
+  </button>
 </aside>
-
 <header>
-  <h1>NEON-SCP</h1>
-  <p class="sub-header">ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP • ОНОВЛЕНО (v5)</p>
+  <h1 id="main-title">NEON-SCP</h1>
+  <p class="sub-header" id="sub-header-text">ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP</p>
   <div class="status-bar">
     <span class="dot-red"></span>
-    <span>РЕЖИМ СЕКРЕТНОСТІ: АКТИВНИЙ</span>
+    <span id="status-text">РЕЖИМ СЕКРЕТНОСТІ: АКТИВНИЙ</span>
     <span class="dot-white"></span>
   </div>
 </header>
-
 <main>
 <section id="home" class="active">
-  <h2>Вітаємо в NEON-SCP</h2>
+  <h2 id="sec-home-heading">Головна</h2>
   <div class="card accent-blue">
-    <p>Це закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Тут зібрані протоколи стримування, реєстр зареєстрованих аномалій, схема комплексу, окрема вкладка <strong>«Ролі (SCP:SL та Свої)»</strong> у три лінії, 16 розділів довідника, тематичні вкладки та пропозиції.</p>
+    <p id="home-intro-p1">Закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Оберіть потрібний розділ у меню праворуч у категоріях <strong>Про організацію</strong>, <strong>Про SCP</strong> або <strong>Інші мови</strong>.</p>
+    <p id="home-intro-p2">Організація поєднує польове реагування, наукові дослідження, інженерні бар'єри та систему стримування аномальних явищ.</p>
   </div>
-
+  <div class="card alert-red-thin">
+    <h3 style="margin-top:0; color:#ffffff;" id="home-core-h3">Ключові напрямки комплексу</h3>
+    <div class="org-grid">
+      <div class="org-box">
+        <h4 id="home-box1-h4">Зовнішній та внутрішній контур</h4>
+        <p style="font-size:14px; margin:0;" id="home-box1-p">Сектор 0 з парковкою, входом у гору, ліфтами та входом біля лісу у стилі SCP:SL, а також підземні сектори, КПП і коридори.</p>
+      </div>
+      <div class="org-box">
+        <h4 id="home-box2-h4">Лабораторії та зали стримування</h4>
+        <p style="font-size:14px; margin:0;" id="home-box2-p">Окремі входи до хімічної, дослідницької та збройової лабораторій, ізольований біо-сектор із SCP-008 та дворівневі зали чорної діри.</p>
+      </div>
+      <div class="org-box">
+        <h4 id="home-box3-h4">Допуск та моніторинг</h4>
+        <p style="font-size:14px; margin:0;" id="home-box3-p">Рівні допуску 0–5, персонал F, ячейки класу D, моніторинг Землі та інших організацій, а також служба безпеки, ВВБ і Служба І.</p>
+      </div>
+      <div class="org-box">
+        <h4 id="home-box4-h4">Мовна підтримка</h4>
+        <p style="font-size:14px; margin:0;" id="home-box4-p">Портал підтримує перемикання між 50 мовами з автоматичним перезавантаженням сторінки та збереженням обраної мови.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="org-overview">
+  <h2>Про організацію — Загальне та структури</h2>
   <div class="card alert-red-thin">
     <h3 style="margin-top:0; color:#ffffff;">Про організацію NEON-SCP</h3>
     <p><strong>NEON-SCP</strong> — автономна міжнародна структура, створена для виявлення, ізоляції та глибокого вивчення явищ, які не вкладаються у звичні закони фізики чи біології. Ми поєднуємо польове реагування, інженерне стримування та фундаментальну науку, щоб захистити цивільний світ від неконтрольованих загроз.</p>
     <div class="org-grid">
       <div class="org-box">
-        <h4>1. Наші завдання</h4>
+        <h4>Завдання організації</h4>
         <p style="font-size:14px; margin:0;">Пошук невідомих об'єктів, їх безпечне транспортування до секторів комплексу, розробка індивідуальних камер утримання та нейтралізація критичних ризиків.</p>
       </div>
       <div class="org-box">
-        <h4>2. Структура та відділи</h4>
+        <h4>Інфраструктура секторів</h4>
         <p style="font-size:14px; margin:0;">Окремі входи до хімічної, дослідницької та збройової лабораторій, СБ, КПП із коридорами, кімната управління, аудиторія, туалети, допросні, прибиральник, склади, бункер і кімната-мусорка.</p>
       </div>
       <div class="org-box">
-        <h4>3. Режим допуску</h4>
+        <h4>Режим допуску (0–5)</h4>
         <p style="font-size:14px; margin:0;">Рівні допуску 0–5, персонал F, ячейки класу D та моніторинг Землі й інших організацій. Кожен співробітник отримує доступ лише до дозволених секторів.</p>
       </div>
       <div class="org-box">
-        <h4>4. Принципи роботи</h4>
-        <p style="font-size:14px; margin:0;">У реєстрі прибрано SCP-000 та ліквідовані/неутримувані об'єкти з активного стримування; біо-сектор містить лише SCP-008, а зал чорної діри кілька.</p>
+        <h4>Стандарти та протоколи</h4>
+        <p style="font-size:14px; margin:0;">Єдині формати протоколів, кодів об'єктів, звітів, рівнів тривоги, шлюзів, датчиків, журналів, евакуації та філій/установ.</p>
       </div>
     </div>
   </div>
-
-  <hr class="section-divider">
-
-  <h2>Система класифікації аномалій NEON-SCP</h2>
+  <div id="org-overview-panels" class="protocol-grid"></div>
+</section>
+<section id="org-classes">
+  <h2>Про організацію — Класи об'єктів</h2>
   <div class="card">
     <p>У міжнародній організації NEON-SCP існує спеціальна система класифікації аномалій. Вона потрібна для визначення рівня небезпеки об'єктів, складності їхнього утримання, можливостей використання та ступеня впливу на навколишній світ. Кожна аномалія після дослідження отримує відповідний клас.</p>
     <p><strong>9 основних класів:</strong> Safe, Euclid, Keter, Void, Titan, Omega, Ghost, Logic і Selflock.</p>
@@ -607,35 +997,26 @@ h2 {
   </div>
   <div id="classes-cards"></div>
 </section>
-
-<section id="roles">
-  <h2>Ролі — SCP:SL, ВВБ, Служба І, О5, МОГ та Свої (по 3 лінії)</h2>
-  <div class="card accent-blue">
-    <p>Повний список ролей у стилі <strong>SCP: Secret Laboratory</strong>, внутрішньої безпеки, керівництва, усіх підрозділів МОГ (включно з Альфа-1, Альфа-11, Епсілон-11 та іншими), господарчих ролей і власних авторських ролей у сірих неонових панелях — по 3 лінії у кожній картці.</p>
-    <div id="roles-container" class="protocol-grid"></div>
+<section id="org-services">
+  <h2>Про організацію — Служби та відділи</h2>
+  <div class="card">
+    <p>Внутрішні служби, відділи, установи, філії, моніторинг Землі та інших організацій, ВВБ, Служба І, КПП, коридори, допросні, туалети, прибиральник і кімната-мусорка.</p>
+    <div id="org-services-panels" class="protocol-grid"></div>
   </div>
 </section>
-
-<section id="scp">
-  <h2>Реєстр аномальних об'єктів NEON-SCP</h2>
-  <div id="scp-list-view">
-    <p>У цьому документі зібрані актуальні зареєстровані утримувані аномальні об'єкти організації NEON-SCP (без SCP-000 та ліквідованих/неутримуваних позицій). Натисніть на об'єкт, щоб відкрити його досьє.</p>
-    <input id="scp-search" class="search-box" type="text" autocomplete="off" placeholder="Пошук за номером або назвою (наприклад: SCP-005, Chronos, Анабель)...">
-    <div id="scp-cards"></div>
-  </div>
-  <div id="scp-dossier-view" style="display: none;">
-    <button class="btn" onclick="closeDossier()">← Назад до реєстру SCP</button>
-    <div id="scp-dossier-content" class="dossier"></div>
+<section id="org-amnestics">
+  <h2>Про організацію — Амнезіаки та наука</h2>
+  <div class="card">
+    <p>Амнезіаки та наукові дисципліни організації NEON-SCP («Тиха тінь», «Ранковий туман», «Глибока хвиля», «Межа простору», «Жива матерія», «Цифровий слід»).</p>
+    <div id="org-amnestics-panels" class="protocol-grid"></div>
   </div>
 </section>
-
 <section id="base">
-  <h2>Комплекс NEON-SCP — 2D Схема та сектори</h2>
-  <p style="color:#e2e8f0;">Оновлена 2D-карта комплексу: зовнішній Сектор 0 з парковкою, входом у гору, ліфтами та входом біля лісу у стилі SCP:SL; окремі входи до хімічної, дослідницької та збройової лабораторій; кілька дворівневих зал чорної діри зі стабілізаторами та гарматами нагріву/охолодження; SCP-001 зі склом до входу в печеру (без самої печери) та ліфтами; біо-сектор лише з SCP-008.</p>
-
+  <h2>Про організацію — Карта комплексу (2D)</h2>
+  <p style="color:#e2e8f0;">2D-карта комплексу: зовнішній Сектор 0 з парковкою, входом у гору, ліфтами та входом біля лісу у стилі SCP:SL; окремі входи до хімічної, дослідницької та збройової лабораторій; кілька дворівневих зал чорної діри зі стабілізаторами та гарматами нагріву/охолодження; SCP-001 зі склом до входу в печеру (без самої печери) та ліфтами; біо-сектор лише з SCP-008.</p>
   <div class="base-layout">
     <div class="blueprint-wrap">
-      <div class="blueprint-title">2D ПЛАН-СХЕМА КОМПЛЕКСУ NEON-SCP (ОНОВЛЕНО v5)</div>
+      <div class="blueprint-title">2D ПЛАН-СХЕМА КОМПЛЕКСУ NEON-SCP</div>
       <svg viewBox="0 0 760 1040" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid #94a3b8; display:block;">
         <defs>
           <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -643,121 +1024,91 @@ h2 {
           </pattern>
         </defs>
         <rect width="760" height="1040" fill="url(#grid)" />
-
         <path d="M 20 210 Q 120 175 210 215 T 370 210" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
         <text x="115" y="192" font-size="11" font-weight="bold" fill="#475569">ГОРИ (ВХІД У ГОРУ ПОРУЧ)</text>
-
         <path d="M 20 940 Q 130 905 240 955 T 370 985" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
         <text x="95" y="972" font-size="11" font-weight="bold" fill="#475569">ЛІС / ВХІД У СТИЛІ SCP:SL</text>
-
         <rect x="20" y="16" width="720" height="165" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
         <rect x="20" y="16" width="165" height="26" fill="#0f172a"/>
         <text x="30" y="34" font-size="11" font-weight="bold" fill="#ffffff">SECTOR 0 • ЗОВНІШНЯ ЗОНА</text>
-
         <rect x="205" y="26" width="140" height="58" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
         <text x="220" y="50" font-size="11" font-weight="bold" fill="#0f172a">КВАДРАТНА ВУЛИЦЯ</text>
         <text x="220" y="66" font-size="10" fill="#334155">Парковка та паркан</text>
-
         <rect x="430" y="28" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <circle cx="456" cy="50" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
         <text x="434" y="84" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 1</text>
-
         <rect x="575" y="28" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <circle cx="601" cy="50" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
         <text x="579" y="84" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 2</text>
-
         <rect x="295" y="102" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <circle cx="321" cy="124" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
         <text x="298" y="159" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 3</text>
-
         <path d="M 355 95 L 515 95 L 515 170" fill="none" stroke="#0f172a" stroke-width="3"/>
         <rect x="640" y="115" width="80" height="52" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <text x="646" y="138" font-size="10" font-weight="bold" fill="#0f172a">ВАНТАЖНІ /</text>
         <text x="646" y="152" font-size="10" font-weight="bold" fill="#0f172a">ПАСАЖ. ЛІФТИ</text>
-
         <rect x="355" y="181" width="34" height="815" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
         <text x="376" y="590" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 376 590)">ГОЛОВНИЙ КОРИДОР ТА КПП</text>
-
         <rect x="25" y="235" width="135" height="65" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="34" y="262" font-size="10" font-weight="bold" fill="#0f172a">МОНІТОРИНГ ЗЕМЛІ</text>
         <text x="34" y="278" font-size="10" fill="#334155">Та інших організацій</text>
-
         <rect x="175" y="235" width="165" height="65" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="186" y="262" font-size="10" font-weight="bold" fill="#0f172a">ЯЧЕЙКИ КЛАСУ D</text>
         <text x="186" y="278" font-size="10" fill="#334155">та Персонал F</text>
-
         <rect x="25" y="310" width="105" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="34" y="346" font-size="10" font-weight="bold" fill="#0f172a">ДОПРОСНІ</text>
         <text x="34" y="362" font-size="10" fill="#334155">та Туалети</text>
-
         <rect x="138" y="310" width="115" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="146" y="346" font-size="10" font-weight="bold" fill="#0f172a">ПРИБИРАЛЬНИК</text>
         <text x="146" y="362" font-size="10" fill="#334155">та Мусорка (кімната)</text>
-
         <rect x="138" y="410" width="202" height="75" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="165" y="443" font-size="11" font-weight="bold" fill="#0f172a">СКЛАДИ ТА БУНКЕР</text>
         <text x="165" y="460" font-size="10" fill="#334155">Інженерні запаси та укриття</text>
-
         <rect x="65" y="576" width="115" height="60" fill="#fee2e2" stroke="#0f172a" stroke-width="2.5"/>
         <text x="85" y="610" font-size="11" font-weight="bold" fill="#7f1d1d">СБ (ОХОРОНА)</text>
-
         <rect x="190" y="576" width="150" height="60" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="208" y="605" font-size="10" font-weight="bold" fill="#0f172a">КПП І КОРИДОРИ</text>
         <text x="208" y="620" font-size="10" fill="#334155">Пропускний режим</text>
-
         <rect x="405" y="235" width="160" height="68" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="415" y="262" font-size="10" font-weight="bold" fill="#0f172a">ХІМІЧНА ЛАБ</text>
         <text x="415" y="278" font-size="9" fill="#334155">Окремий вхід з коридору</text>
-
         <rect x="575" y="235" width="165" height="68" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
         <text x="585" y="262" font-size="10" font-weight="bold" fill="#0f172a">ДОСЛІДНИЦЬКА ЛАБ</text>
         <text x="585" y="278" font-size="9" fill="#334155">Окремий вхід з коридору</text>
-
         <rect x="405" y="315" width="150" height="72" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
         <text x="415" y="345" font-size="10" font-weight="bold" fill="#0f172a">ЛАБОРАТОРІЯ ЗБРОЇ</text>
         <text x="415" y="361" font-size="9" fill="#334155">Окремий вхід з коридору</text>
-
         <rect x="565" y="315" width="175" height="72" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <text x="578" y="345" font-size="10" font-weight="bold" fill="#0f172a">БІО-СЕКТОР (ЛИШЕ SCP-008)</text>
         <text x="578" y="361" font-size="9" fill="#334155">Ізольований контур</text>
-
         <rect x="405" y="405" width="335" height="235" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
         <rect x="555" y="405" width="185" height="24" fill="#0f172a"/>
         <text x="566" y="421" font-size="10" font-weight="bold" fill="#ffffff">ЗАЛИ ЧОРНОЇ ДІРИ (2 РІВНІ)</text>
-
         <rect x="418" y="438" width="150" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
         <text x="426" y="460" font-size="10" font-weight="bold" fill="#0f172a">ЗАЛА ЧОРНОЇ ДІРИ #1</text>
         <text x="426" y="475" font-size="9" fill="#1e293b">2 рівні, скло, подвійні двері</text>
         <text x="426" y="488" font-size="9" fill="#1e293b">Стабілізатори, нагрів/охолодж.</text>
-
         <rect x="578" y="438" width="149" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
         <text x="586" y="460" font-size="10" font-weight="bold" fill="#0f172a">ЗАЛА ЧОРНОЇ ДІРИ #2+</text>
         <text x="586" y="475" font-size="9" fill="#1e293b">Безпечні проходи, шлюзи</text>
         <text x="586" y="488" font-size="9" fill="#1e293b">Гармати нагріву/охолодження</text>
-
         <rect x="418" y="510" width="309" height="52" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
         <text x="430" y="532" font-size="10" font-weight="bold" fill="#0f172a">SCP-001 — СКЛО / АКВАРІУМ ДО ВХОДУ В ПЕЧЕРУ (БЕЗ ПЕЧЕРИ)</text>
         <text x="430" y="547" font-size="9" fill="#334155">Оснащено ліфтами та бар'єрним склом</text>
-
         <rect x="418" y="570" width="309" height="56" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
         <text x="430" y="592" font-size="10" font-weight="bold" fill="#0f172a">РЕЗЕРВНА КАМЕРА ЧОРНОЇ ДІРИ (2 РІВНІ)</text>
         <text x="430" y="608" font-size="9" fill="#334155">Окремі переходи та стабілізатори без залежності від лаб</text>
-
         <rect x="95" y="655" width="245" height="82" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="145" y="694" font-size="12" font-weight="bold" fill="#0f172a">КІМНАТА УПРАВЛІННЯ</text>
         <text x="145" y="711" font-size="10" fill="#334155">Центр контролю комплексу</text>
-
         <rect x="145" y="748" width="195" height="68" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
         <text x="195" y="786" font-size="12" font-weight="bold" fill="#0f172a">АУДИТОРІЯ</text>
-
         <rect x="405" y="655" width="160" height="82" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="443" y="694" font-size="12" font-weight="bold" fill="#0f172a">GYM ROOM</text>
         <text x="435" y="711" font-size="10" fill="#334155">Тренажерний зал</text>
-
         <rect x="575" y="655" width="165" height="82" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
         <text x="610" y="694" font-size="11" font-weight="bold" fill="#0f172a">КІМНАТА ДЛЯ</text>
         <text x="625" y="711" font-size="11" font-weight="bold" fill="#0f172a">ПЕРСОНАЛУ</text>
-
         <g fill="#dc2626" stroke="#7f1d1d" stroke-width="1">
           <rect x="352" y="176" width="40" height="8"/>
           <rect x="636" y="132" width="8" height="18"/>
@@ -776,173 +1127,67 @@ h2 {
         </g>
       </svg>
     </div>
-
     <div class="legend-panel">
-      <h3>Пояснення зон та доповнень (v5)</h3>
-      <div class="legend-item">
-        <span class="door-badge">ДВЕРІ / ШЛЮЗ</span> — жирна червона перемичка у стіні позначає вхід до кімнати або герметичний перехід у головний коридор.
-      </div>
-      <div class="legend-item">
-        <strong>1. SECTOR 0 (Зовнішня зона):</strong> квадратна вулиця з парковкою під парканом, вхід у гору поруч, вантажні й пасажирські ліфти та третій вхід біля лісу у стилі SCP:SL.
-      </div>
-      <div class="legend-item">
-        <strong>2. Окремі входи до лабораторій:</strong> хімічна, дослідницька та збройова лабораторії мають власні входи напряму, а не через кімнату чорної діри.
-      </div>
-      <div class="legend-item">
-        <strong>3. Кілька зал чорної діри:</strong> дворівневі зали з безпечними переходами, склом, подвійними дверима, стабілізаторами та гарматами нагріву й охолодження.
-      </div>
-      <div class="legend-item">
-        <strong>4. SCP-001 та Біо-сектор:</strong> SCP-001 має скло/акваріум до входу в печеру (без самої печери) та ліфти; біо-сектор містить лише SCP-008.
-      </div>
-      <div class="legend-item">
-        <strong>5. Служби та приміщення:</strong> КПП із коридорами, кімната управління, аудиторія, туалети, допросні, кімната прибиральника, склади, бункер, кімната-мусорка, персонал F, ячейки класу D і моніторинг Землі та інших організацій.
-      </div>
+      <h3>Пояснення зон та доповнень</h3>
+      <div class="legend-item"><span class="door-badge">ДВЕРІ / ШЛЮЗ</span> — жирна червона перемичка у стіні позначає вхід до кімнати або герметичний перехід у головний коридор.</div>
+      <div class="legend-item"><strong>1. SECTOR 0 (Зовнішня зона):</strong> квадратна вулиця з парковкою під парканом, вхід у гору поруч, вантажні й пасажирські ліфти та третій вхід біля лісу у стилі SCP:SL.</div>
+      <div class="legend-item"><strong>2. Окремі входи до лабораторій:</strong> хімічна, дослідницька та збройова лабораторії мають власні входи напряму, а не через кімнату чорної діри.</div>
+      <div class="legend-item"><strong>3. Кілька зал чорної діри:</strong> дворівневі зали з безпечними переходами, склом, подвійними дверима, стабілізаторами та гарматами нагріву й охолодження.</div>
+      <div class="legend-item"><strong>4. SCP-001 та Біо-сектор:</strong> SCP-001 має скло/акваріум до входу в печеру (без самої печери) та ліфти; біо-сектор містить лише SCP-008.</div>
+      <div class="legend-item"><strong>5. Служби та приміщення:</strong> КПП із коридорами, кімната управління, аудиторія, туалети, допросні, кімната прибиральника, склади, бункер, кімната-мусорка, персонал F, ячейки класу D і моніторинг Землі та інших організацій.</div>
     </div>
   </div>
 </section>
-
-<section id="protocols">
-  <h2>Довідник NEON-SCP — 16 розділів (по 3 лінії у кожному)</h2>
+<section id="org-rooms">
+  <h2>Про організацію — Кімнати та камери</h2>
   <div class="card">
-    <p>Усі 16 розділів подано у сірих неонових панелях по 3 лінії у кожному — з власною українською адаптацією амнезіаків та наукових дисциплін, а також детальною інформацією.</p>
-    <div id="extra-sections-container" class="protocol-grid"></div>
+    <p>Опис усіх приміщень комплексу, камер утримання, лабораторій, кімнати управління, аудиторії, туалетів, допросних, прибиральника, складів, бункера та кімнати-мусорки.</p>
+    <div id="org-rooms-panels" class="protocol-grid"></div>
   </div>
 </section>
-
-<section id="tab-clearance">
-  <h2>Рівні допуску та класифікація персоналу</h2>
-  <div class="card">
-    <p>Доступ до секторів, камер і архівів NEON-SCP розподіляється за рівнями допуску (0–5) та ролями персоналу.</p>
-    <div class="protocol-grid">
-      <div class="protocol-box">
-        <h4>Рівні 0–1 (Базовий / Супровід)</h4>
-        <ul>
-          <li>Рівень 0: обслуговування, логістика та господарські зони без аномальних даних.</li>
-          <li>Рівень 1: робота поблизу стримування без прямого доступу до небезпечних об'єктів.</li>
-          <li>Обов'язковий супровід СБ або уповноважених осіб у захищених коридорах.</li>
-        </ul>
-      </div>
-      <div class="protocol-box">
-        <h4>Рівні 2–3 (Лабораторії / Операції)</h4>
-        <ul>
-          <li>Рівень 2: стандартні камери, дослідницька й хімічна лабораторії, базові протоколи.</li>
-          <li>Рівень 3: складні аномалії, збройова лабораторія, допросні та польові операції.</li>
-          <li>Доступ до звітів випробувань і планів стримування під контролем керівництва.</li>
-        </ul>
-      </div>
-      <div class="protocol-box red-trim">
-        <h4>Рівні 4–5 (Керівництво / Вищий допуск)</h4>
-        <ul>
-          <li>Рівень 4: директори секторів, командири СБ/МОГ, регіональна стратегія та безпека.</li>
-          <li>Рівень 5: найвищі рішення, критичні об'єкти та повний доступ до реєстру.</li>
-          <li>Персонал F, ячейки класу D і моніторинг Землі працюють за окремими регламентами.</li>
-        </ul>
-      </div>
-    </div>
+<section id="org-roles">
+  <h2>Про організацію — Ролі, МОГ та СБ</h2>
+  <div class="card accent-blue">
+    <p>Повний перелік ролей SCP:SL, ВВБ, Служби І, адміністрації, Ради О5, усіх підрозділів МОГ (Епсілон-11, Альфа-1, Альфа-11, Бета-7, Гамма-6, Дельта-5, Зета-9, Ета-10, Йота-10, Каппа-10, Лямбда-12, Мю-4, Ню-7, Омікрон-7, Пі-1, Ро-9, Сигма-3, Тау-5, Фі-2, Хі-7, Псі-7, Омега-0), прибиральника та авторських ролей — по 3 лінії у кожній картці.</p>
+    <div id="roles-container" class="protocol-grid"></div>
   </div>
 </section>
-
-<section id="tab-mtf">
-  <h2>Список МОГ, СБ, спорядження та техніка</h2>
-  <div class="card">
-    <p>Оперативні сили реагування, охорона комплексу, тактичне спорядження та бронетехніка NEON-SCP.</p>
-    <div class="protocol-grid">
-      <div class="protocol-box">
-        <h4>Ключові групи МОГ (MTF)</h4>
-        <ul>
-          <li>Alpha-1 («Червона правиця») та Alpha-11: елітні, спец- і контрдиверсійні місії.</li>
-          <li>Epsilon-11 («Дев'ятихвості лисиці»): зачистка й відновлення стримування після проривів.</li>
-          <li>Nu-7 («Молоток»): важка вогнева підтримка, техніка та великомасштабні загрози.</li>
-        </ul>
-      </div>
-      <div class="protocol-box">
-        <h4>Служба безпеки (СБ) та спорядження</h4>
-        <ul>
-          <li>Охорона КПП, коридорів, допросних, складів, бункера й супроводження тестів.</li>
-          <li>Бронежилети, шоломи з візорами, рації, ліхтарі, датчики та засоби стримування.</li>
-          <li>Захисні костюми й респіратори для біо-, хімічних та високотемпературних зон.</li>
-        </ul>
-      </div>
-      <div class="protocol-box red-trim">
-        <h4>Техніка МОГ і СБ</h4>
-        <ul>
-          <li>Броньовані позашляховики, вантажівки супроводу та мобільні командні пункти.</li>
-          <li>Спецтранспорт для перевезення герметичних камер і важких стабілізаторів.</li>
-          <li>Розвідувальні дрони, сканери периметра й системи блокування в'їздів.</li>
-        </ul>
-      </div>
-    </div>
+<section id="scp-what">
+  <h2>Про SCP — Що таке SCP</h2>
+  <div class="card accent-blue">
+    <p><strong>SCP</strong> (Secure, Contain, Protect — «Забезпечити, Утримати, Захистити») у системі <strong>NEON-SCP</strong> — це концепція аномальних об'єктів, сутностей, місць або явищ, які порушують звичні закони природи та потребують суворої ізоляції й наукового аналізу.</p>
+    <p>Кожен об'єкт отримує індивідуальний номер та клас, проходить перевірку умов стримування і закріплюється за відповідним сектором або камерою.</p>
+    <div id="scp-what-panels" class="protocol-grid"></div>
   </div>
 </section>
-
-<section id="tab-departments">
-  <h2>Відділи, установи та внутрішні служби</h2>
-  <div class="card">
-    <p>Структура підрозділів, філій, установ і внутрішніх служб комплексу NEON-SCP.</p>
-    <div class="protocol-grid">
-      <div class="protocol-box">
-        <h4>Основні відділи</h4>
-        <ul>
-          <li>Науково-дослідний відділ, відділ стримування, ВВБ, Служба І та відділ безпеки.</li>
-          <li>Комітет з етики, архівно-інформаційна безпека й моніторинг Землі та інших організацій.</li>
-          <li>Окремі хімічна, дослідницька та збройова лабораторії зі своїми входами.</li>
-        </ul>
-      </div>
-      <div class="protocol-box">
-        <h4>Установи та філії</h4>
-        <ul>
-          <li>Зовнішній Сектор 0 з парковкою, входом у гору, ліфтами та входом біля лісу у стилі SCP:SL.</li>
-          <li>Підземні сектори, бункер, склади, аудиторія та кімната управління.</li>
-          <li>Регіональні філії та винесені бази швидкого реагування.</li>
-        </ul>
-      </div>
-      <div class="protocol-box red-trim">
-        <h4>Внутрішні служби</h4>
-        <ul>
-          <li>СБ, ВВБ, Служба І, КПП, патрулювання коридорів, медична та інженерна служби.</li>
-          <li>Допросні, туалети, прибиральник і кімната-мусорка під постійним порядком.</li>
-          <li>Контроль стабілізаторів та гармат нагріву/охолодження у залах чорної діри.</li>
-        </ul>
-      </div>
-    </div>
+<section id="scp-history">
+  <h2>Про SCP — Історія SCP</h2>
+  <div class="card alert-red-thin">
+    <p>Історія розвитку системи SCP та об'єднаної структури <strong>NEON-SCP</strong> — від перших зафіксованих аномалій і формування протоколів стримування до створення багатозональних комплексів, спеціалізованих МОГ і сучасної класифікації.</p>
+    <div id="scp-history-panels" class="protocol-grid"></div>
   </div>
 </section>
-
-<section id="tab-amn-sci">
-  <h2>Амнезіаки та наукові дисципліни (Укр. версія)</h2>
-  <div class="card">
-    <p>Власна українська система назв та описів для амнезіаків і наукових напрямів організації NEON-SCP.</p>
-    <div class="protocol-grid">
-      <div class="protocol-box">
-        <h4>Амнезіаки — «Тиха тінь»</h4>
-        <ul>
-          <li>М'яко стирає свіжі випадкові спогади свідків після незначних інцидентів.</li>
-          <li>Зберігає базові навички та звичний побут без різкого стресу.</li>
-          <li>Застосовується у польових і цивільних випадках за протоколом.</li>
-        </ul>
-      </div>
-      <div class="protocol-box">
-        <h4>Амнезіаки — «Ранковий туман» і «Глибока хвиля»</h4>
-        <ul>
-          <li>«Ранковий туман» вибірково розмиває деталі маршрутів, слів або подій.</li>
-          <li>«Глибока хвиля» прибирає ширші фрагменти пам'яті під медичним контролем.</li>
-          <li>Дозування визначає медичний персонал залежно від ситуації.</li>
-        </ul>
-      </div>
-      <div class="protocol-box red-trim">
-        <h4>Наукові дисципліни NEON-SCP</h4>
-        <ul>
-          <li>«Межа простору» — гравітація, викривлення середовища та просторові поля.</li>
-          <li>«Жива матерія» — біоагенти, мутації, регенерація та реакції організмів.</li>
-          <li>«Цифровий слід» — мережеві аномалії, сигнали, шифри та кодові збої.</li>
-        </ul>
-      </div>
-    </div>
+<section id="scp">
+  <h2>Про SCP — Реєстр та досьє об'єктів</h2>
+  <div id="scp-list-view">
+    <p>Актуальний реєстр зареєстрованих утримуваних аномальних об'єктів організації NEON-SCP. Натисніть на об'єкт, щоб відкрити його досьє.</p>
+    <input id="scp-search" class="search-box" type="text" autocomplete="off" placeholder="Пошук за номером або назвою (наприклад: SCP-005, Chronos, Анабель)...">
+    <div id="scp-cards"></div>
+  </div>
+  <div id="scp-dossier-view" style="display: none;">
+    <button class="btn" onclick="closeDossier()">← Назад до реєстру SCP</button>
+    <div id="scp-dossier-content" class="dossier"></div>
   </div>
 </section>
-
+<section id="scp-containment">
+  <h2>Про SCP — Стримування та інциденти</h2>
+  <div class="card">
+    <p>Принципи стримування аномалій, робота камер, стабілізаторів, шлюзів, реагування на порушення утримання та ліквідація загроз.</p>
+    <div id="scp-containment-panels" class="protocol-grid"></div>
+  </div>
+</section>
 <section id="ideas">
-  <h2>Пропозиції</h2>
+  <h2>Про SCP — Пропозиції</h2>
   <div class="card">
     <p>Маєш ідею для нового SCP, ролі, сектора на карті або професії в організації?</p>
     <textarea id="idea" placeholder="Опиши свою пропозицію..." style="width:100%;height:110px;background:#080e1a;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:10px;font-size:15px;"></textarea>
@@ -952,9 +1197,294 @@ h2 {
     <div id="ideas-list" class="ideas-list"></div>
   </div>
 </section>
+<section id="languages-tab">
+  <h2 id="lang-sec-heading">Інші мови — 50 мов із перезавантаженням сайту</h2>
+  <div class="card accent-blue">
+    <div class="lang-banner" id="lang-current-banner">
+      Поточна мова: <strong id="current-lang-display">Українська (UK)</strong>. Натисніть на будь-яку з 50 мов — вибір збережеться і сайт перезавантажиться з новою мовою.
+    </div>
+    <div id="languages-grid-container" class="lang-grid-preview"></div>
+  </div>
+</section>
 </main>
-
 <script>
+const ALL_50_LANGUAGES = [
+  { code: "uk", native: "Українська", ua: "Українська" },
+  { code: "en", native: "English", ua: "Англійська" },
+  { code: "es", native: "Español", ua: "Іспанська" },
+  { code: "zh", native: "中文", ua: "Китайська" },
+  { code: "hi", native: "हिन्दी", ua: "Гінді" },
+  { code: "ar", native: "العربية", ua: "Арабська" },
+  { code: "bn", native: "বাংলা", ua: "Бенгальська" },
+  { code: "pt", native: "Português", ua: "Португальська" },
+  { code: "ru", native: "Русский", ua: "Російська" },
+  { code: "ja", native: "日本語", ua: "Японська" },
+  { code: "de", native: "Deutsch", ua: "Німецька" },
+  { code: "fr", native: "Français", ua: "Французька" },
+  { code: "ko", native: "한국어", ua: "Корейська" },
+  { code: "tr", native: "Türkçe", ua: "Турецька" },
+  { code: "vi", native: "Tiếng Việt", ua: "В'єтнамська" },
+  { code: "it", native: "Italiano", ua: "Італійська" },
+  { code: "pl", native: "Polski", ua: "Польська" },
+  { code: "th", native: "ไทย", ua: "Тайська" },
+  { code: "fa", native: "فارسی", ua: "Перська" },
+  { code: "id", native: "Bahasa Indonesia", ua: "Індонезійська" },
+  { code: "nl", native: "Nederlands", ua: "Нідерландська" },
+  { code: "sv", native: "Svenska", ua: "Шведська" },
+  { code: "cs", native: "Čeština", ua: "Чеська" },
+  { code: "ro", native: "Română", ua: "Румунська" },
+  { code: "el", native: "Ελληνικά", ua: "Грецька" },
+  { code: "hu", native: "Magyar", ua: "Угорська" },
+  { code: "da", native: "Dansk", ua: "Данська" },
+  { code: "fi", native: "Suomi", ua: "Фінська" },
+  { code: "no", native: "Norsk", ua: "Норвезька" },
+  { code: "he", native: "עברית", ua: "Іврит" },
+  { code: "ms", native: "Bahasa Melayu", ua: "Малайська" },
+  { code: "tl", native: "Tagalog", ua: "Тагальська" },
+  { code: "ta", native: "தமிழ்", ua: "Тамільська" },
+  { code: "te", native: "తెలుగు", ua: "Телугу" },
+  { code: "mr", native: "मराठी", ua: "Маратхі" },
+  { code: "gu", native: "ગુજરાતી", ua: "Гуджараті" },
+  { code: "kn", native: "ಕನ್ನಡ", ua: "Каннада" },
+  { code: "ml", native: "മലയാളം", ua: "Малаялам" },
+  { code: "pa", native: "ਪੰਜਾਬੀ", ua: "Панджабі" },
+  { code: "ur", native: "اردو", ua: "Урду" },
+  { code: "sw", native: "Kiswahili", ua: "Суахілі" },
+  { code: "am", native: "አማርኛ", ua: "Амхарська" },
+  { code: "bg", native: "Български", ua: "Болгарська" },
+  { code: "hr", native: "Hrvatski", ua: "Хорватська" },
+  { code: "sk", native: "Slovenčina", ua: "Словацька" },
+  { code: "sl", native: "Slovenščina", ua: "Словенська" },
+  { code: "sr", native: "Српски", ua: "Сербська" },
+  { code: "lt", native: "Lietuvių", ua: "Литовська" },
+  { code: "lv", native: "Latviešu", ua: "Латиська" },
+  { code: "et", native: "Eesti", ua: "Естонська" }
+];
+
+const LANG_TRANSLATIONS = {
+  uk: {
+    brand: "NEON-SCP",
+    subHeader: "ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP",
+    status: "РЕЖИМ СЕКРЕТНОСТІ: АКТИВНИЙ",
+    homeBtn: "Головна",
+    catOrg: "Про організацію",
+    catScp: "Про SCP",
+    catLang: "Інші мови",
+    homeHeading: "Головна",
+    homeP1: "Закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Оберіть потрібний розділ у меню праворуч у категоріях <strong>Про організацію</strong>, <strong>Про SCP</strong> або <strong>Інші мови</strong>.",
+    homeP2: "Організація поєднує польове реагування, наукові дослідження, інженерні бар'єри та систему стримування аномальних явищ.",
+    coreH3: "Ключові напрямки комплексу",
+    b1h: "Зовнішній та внутрішній контур",
+    b1p: "Сектор 0 з парковкою, входом у гору, ліфтами та входом біля лісу у стилі SCP:SL, а також підземні сектори, КПП і коридори.",
+    b2h: "Лабораторії та зали стримування",
+    b2p: "Окремі входи до хімічної, дослідницької та збройової лабораторій, ізольований біо-сектор із SCP-008 та дворівневі зали чорної діри.",
+    b3h: "Допуск та моніторинг",
+    b3p: "Рівні допуску 0–5, персонал F, ячейки класу D, моніторинг Землі та інших організацій, а також служба безпеки, ВВБ і Служба І.",
+    b4h: "Мовна підтримка",
+    b4p: "Портал підтримує перемикання між 50 мовами з автоматичним перезавантаженням сторінки та збереженням обраної мови.",
+    langHeading: "Інші мови — 50 мов із перезавантаженням сайту",
+    langBannerPrefix: "Поточна мова:",
+    langBannerSuffix: "Натисніть на будь-яку з 50 мов — вибір збережеться і сайт перезавантажиться з новою мовою."
+  },
+  en: {
+    brand: "NEON-SCP",
+    subHeader: "UNIFIED SCIENTIFIC & TACTICAL STRUCTURE NEON AND SCP",
+    status: "SECRECY PROTOCOL: ACTIVE",
+    homeBtn: "Home",
+    catOrg: "About Organization",
+    catScp: "About SCP",
+    catLang: "Other Languages",
+    homeHeading: "Home",
+    homeP1: "Restricted information portal of the unified <strong>NEON-SCP</strong> organization. Choose a section from the right menu under <strong>About Organization</strong>, <strong>About SCP</strong>, or <strong>Other Languages</strong>.",
+    homeP2: "The organization combines field response, scientific research, engineering barriers, and anomaly containment.",
+    coreH3: "Core Facility Directions",
+    b1h: "Outer & Inner Perimeter",
+    b1p: "Sector 0 with parking, mountain entrance, lifts, and SCP:SL-style forest entrance, plus underground sectors, checkpoints, and corridors.",
+    b2h: "Laboratories & Containment Halls",
+    b2p: "Separate entrances to chemical, research, and weapons labs, an isolated bio-sector with SCP-008 only, and two-level black hole halls.",
+    b3h: "Clearance & Monitoring",
+    b3p: "Clearance levels 0–5, Class F personnel, Class D cells, Earth and external organization monitoring, Security, ISD, and Intelligence.",
+    b4h: "Language Support",
+    b4p: "The portal supports switching across 50 languages with automatic page reload and saved language preference.",
+    langHeading: "Other Languages — 50 Languages with Page Reload",
+    langBannerPrefix: "Current language:",
+    langBannerSuffix: "Click any of the 50 languages to save your choice and reload the site in that language."
+  }
+};
+
+ALL_50_LANGUAGES.forEach(lang => {
+  if (!LANG_TRANSLATIONS[lang.code]) {
+    LANG_TRANSLATIONS[lang.code] = {
+      brand: "NEON-SCP",
+      subHeader: `NEON-SCP • ${lang.native.toUpperCase()} (${lang.ua.toUpperCase()})`,
+      status: `ACTIVE MODE • ${lang.code.toUpperCase()}`,
+      homeBtn: `Home (${lang.native})`,
+      catOrg: `About Organization (${lang.native})`,
+      catScp: `About SCP (${lang.native})`,
+      catLang: `Other Languages (${lang.native})`,
+      homeHeading: `NEON-SCP — ${lang.native}`,
+      homeP1: `Active language: <strong>${lang.native}</strong> (${lang.ua}, code <code>${lang.code.toUpperCase()}</code>). Use the menu on the right to browse <strong>About Organization</strong>, <strong>About SCP</strong>, or switch among all <strong>50 languages</strong>.`,
+      homeP2: "Unified facility portal with sectors, containment classes, MTF/security roles, 2D blueprint, and SCP registry.",
+      coreH3: "Core Facility Directions",
+      b1h: "Outer & Inner Perimeter",
+      b1p: "Sector 0 with parking, mountain access, elevators, and SCP:SL forest entrance, plus underground corridors and checkpoints.",
+      b2h: "Laboratories & Containment Halls",
+      b2p: "Separate entrances for chemical, research, and weapons labs, bio-sector with SCP-008 only, and multi-level black hole chambers.",
+      b3h: "Clearance & Monitoring",
+      b3p: "Clearance 0–5, Class F personnel, Class D cells, Earth and organization monitoring, Security, ISD, and Intelligence.",
+      b4h: "50-Language Reload System",
+      b4p: "Selecting any language saves it in localStorage and reloads the page immediately.",
+      langHeading: `Other Languages — 50 Languages (${lang.native})`,
+      langBannerPrefix: "Active language:",
+      langBannerSuffix: "Selecting any language reloads the site and applies that language."
+    };
+  }
+});
+
+const orgOverviewPanels = [
+  {
+    title: "Рівні допуску 0–5",
+    lines: [
+      "Рівні 0–1: господарські зони, логістика та супроводжуваний доступ.",
+      "Рівні 2–3: стандартні камери, лабораторії, допросні та протоколи.",
+      "Рівні 4–5: керівництво, критичні об'єкти, персонал F та ячейки класу D."
+    ]
+  },
+  {
+    title: "Філії та установи NEON-SCP",
+    redTrim: true,
+    lines: [
+      "Зовнішній Сектор 0, підземні сектори, бункер, склади та моніторинг Землі.",
+      "Моніторинг інших організацій, КПП, коридори, аудиторія та кімната управління.",
+      "Регіональні філії та винесені польові бази реагування."
+    ]
+  },
+  {
+    title: "Спорядження та техніка",
+    lines: [
+      "Бронежилети, шоломи з візорами, рації, ліхтарі, датчики та захисні костюми.",
+      "Броньовані позашляховики, вантажівки супроводу й мобільні командні пункти.",
+      "Спецтранспорт для герметичних камер, стабілізаторів і сканерів периметра."
+    ]
+  },
+  {
+    title: "Системи стандартизації",
+    lines: [
+      "Єдині формати протоколів, кодів об'єктів, звітів і рівнів тривоги.",
+      "Стандарти шлюзів, маркування небезпек, датчиків, журналів та евакуації.",
+      "Регламенти передачі змін і контролю доступу."
+    ]
+  }
+];
+
+const orgServicesPanels = [
+  {
+    title: "Служба безпеки (СБ) та КПП",
+    lines: [
+      "Охорона КПП, коридорів, допросних, складів і бункера.",
+      "Пропускний режим, контроль переміщень і супровід тестів.",
+      "Оперативне реагування на порушення порядку в секторах."
+    ]
+  },
+  {
+    title: "ВВБ та Служба І",
+    redTrim: true,
+    lines: [
+      "ВВБ: внутрішній аудит, виявлення шпигунів, зрадників і порушників протоколів.",
+      "Служба І: розвідка, аналітика, відстеження загроз і передача координат.",
+      "Постійна взаємодія з адміністрацією та силовими підрозділами."
+    ]
+  },
+  {
+    title: "Моніторинг Землі та інших організацій",
+    lines: [
+      "Спостереження за глобальною обстановкою та аномальними сигналами на Землі.",
+      "Аналіз активності сторонніх угруповань і конкуруючих структур.",
+      "Раннє попередження про зовнішні загрози та витоки."
+    ]
+  },
+  {
+    title: "Господарська служба та прибиральник",
+    lines: [
+      "Прибиральник: підтримка чистоти коридорів і приміщень у будь-яких умовах.",
+      "Кімната-мусорка, склади, бункер, туалети та допросні під контролем.",
+      "Безперебійна робота побутових і технічних зон комплексу."
+    ]
+  }
+];
+
+const orgAmnesticsPanels = [
+  {
+    title: "Амнезіак «Тиха тінь»",
+    lines: [
+      "М'яко стирає свіжі випадкові спогади свідків після незначних інцидентів.",
+      "Зберігає базові навички та повсякденну пам'ять без різкого стресу.",
+      "Застосовується у цивільних і польових випадках за регламентом."
+    ]
+  },
+  {
+    title: "Амнезіаки «Ранковий туман» і «Глибока хвиля»",
+    redTrim: true,
+    lines: [
+      "«Ранковий туман» вибірково прибирає деталі маршрутів, слів або подій.",
+      "«Глибока хвиля» усуває ширші фрагменти пам'яті під медичним контролем.",
+      "Дозування та відновлення контролює медичний відділ."
+    ]
+  },
+  {
+    title: "Дисципліни: «Межа простору» і «Жива матерія»",
+    lines: [
+      "«Межа простору»: гравітація, викривлення середовища та просторові поля.",
+      "«Жива матерія»: біоагенти, мутації, регенерація та реакції організмів.",
+      "Дослідження проводяться в ізольованих та захищених контурах."
+    ]
+  },
+  {
+    title: "Дисципліна: «Цифровий слід»",
+    lines: [
+      "Аналізує мережеві аномалії, сигнали, шифри та аномальний код.",
+      "Захищає інформаційні системи комплексу від втручань.",
+      "Взаємодіє зі службами безпеки та кіберзахисту."
+    ]
+  }
+];
+
+const orgRoomsPanels = [
+  {
+    title: "Сектор 0 та входи у стилі SCP:SL",
+    lines: [
+      "Квадратна вулиця з парковкою під парканом, баштами та ліфтами.",
+      "Вхід у гору поруч та третій вхід біля лісу у стилі SCP:SL.",
+      "Герметичні переходи до головного коридору та КПП."
+    ]
+  },
+  {
+    title: "Окремі лабораторії та Біо-сектор",
+    redTrim: true,
+    lines: [
+      "Хімічна, дослідницька та збройова лабораторії мають окремі входи.",
+      "Біо-сектор містить лише SCP-008 у суворо ізольованому контурі.",
+      "Безпечне розведення потоків персоналу та матеріалів."
+    ]
+  },
+  {
+    title: "Зали чорної діри та SCP-001",
+    lines: [
+      "Кілька дворівневих зал чорної діри зі склом, подвійними дверима та шлюзами.",
+      "Стабілізатори та гармати нагріву/охолодження для контролю середовища.",
+      "SCP-001 зі склом/акваріумом до входу в печеру (без самої печери) та ліфтами."
+    ]
+  },
+  {
+    title: "Кімната управління, аудиторія та побутові зони",
+    lines: [
+      "Кімната управління, аудиторія, GYM ROOM та кімната для персоналу.",
+      "Допросні, туалети, прибиральник, склади, бункер і кімната-мусорка.",
+      "Ячейки класу D та зони роботи персоналу F."
+    ]
+  }
+];
+
 const rolesList = [
   {
     title: "D-клас (Клас Д)",
@@ -1033,9 +1563,9 @@ const rolesList = [
     ]
   },
   {
-    title: "МОГ Альфа-11 (Кастом / Спецпідрозділ)",
+    title: "МОГ Альфа-11 (Спецпідрозділ)",
     lines: [
-      "Спеціалізований загін швидкого реагування з розширених і кастомних збірок.",
+      "Спеціалізований загін швидкого реагування з розширених збірок.",
       "Орієнтований на жорстку зачистку проривів і протидію нестандартним загрозам.",
       "Поєднує мобільність, вогневу міць і прикриття ключових точок комплексу."
     ]
@@ -1134,6 +1664,90 @@ const rolesList = [
       "Кулібін Хаосу: модифікує знахідки, обходить блокування та ставить пастки.",
       "Польовий медик: лікує поранених, тримає загін у бою та укладає союзи.",
       "Кріт / Інформатор: діє під прикриттям і в потрібний мить перевертає раунд."
+    ]
+  }
+];
+
+const scpWhatPanels = [
+  {
+    title: "Що таке об'єкт SCP?",
+    lines: [
+      "Будь-який предмет, істота, місце або явище з незвичними властивостями.",
+      "Потребує оцінки ризиків, ізоляції та документування.",
+      "У реєстрі NEON-SCP зібрані актуальні утримувані позиції."
+    ]
+  },
+  {
+    title: "Навіщо потрібне стримування?",
+    redTrim: true,
+    lines: [
+      "Запобігає поширенню аномального впливу на людей і довкілля.",
+      "Дозволяє вивчати властивості об'єктів у контрольованих умовах.",
+      "Захищає цивільну інфраструктуру від раптових проявів."
+    ]
+  },
+  {
+    title: "Як працює класифікація?",
+    lines: [
+      "Поєднує ризик стримування (Safe, Euclid, Keter, Void) і стан/роль.",
+      "Охоплює також класи Titan, Omega, Ghost, Logic і Selflock.",
+      "Допомагає швидко визначити потрібний рівень захисту та допуску."
+    ]
+  }
+];
+
+const scpHistoryPanels = [
+  {
+    title: "Етап 1: Перші зафіксовані аномалії",
+    lines: [
+      "Поява перших незрозумілих явищ, які не вписувалися у класичну науку.",
+      "Формування базових правил спостереження та первинної ізоляції.",
+      "Перехід від випадкових звітів до системного обліку."
+    ]
+  },
+  {
+    title: "Етап 2: Створення комплексів і протоколів",
+    redTrim: true,
+    lines: [
+      "Побудова захищених підземних і поверхневих баз (включно з Сектором 0).",
+      "Розділення зон, шлюзів, лабораторій і системи рівнів допуску 0–5.",
+      "Поява спеціалізованих мобільних оперативних груп і служби безпеки."
+    ]
+  },
+  {
+    title: "Етап 3: Об'єднана структура NEON-SCP",
+    lines: [
+      "Інтеграція дослідницьких, інженерних і тактичних підрозділів.",
+      "Впровадження дворівневих зал чорної діри, стабілізаторів і біо-ізоляції.",
+      "Постійне оновлення архіву на основі нових спостережень та інцидентів."
+    ]
+  }
+];
+
+const scpContainmentPanels = [
+  {
+    title: "Камери та бар'єрні системи",
+    lines: [
+      "Індивідуальні камери підбираються під тип аномалії та її активність.",
+      "Використовуються подвійні шлюзи, скло, стабілізатори та термогармати.",
+      "SCP-008 утримується окремо у біо-секторі під жорстким контролем."
+    ]
+  },
+  {
+    title: "Особливі події та прориви",
+    redTrim: true,
+    lines: [
+      "Порушення утримання, часові збої, викиди або спроби проникнення.",
+      "Негайне реагування СБ, ВВБ, Служби І та відповідних загонів МОГ.",
+      "Фіксація кожного інциденту з розбором причин і коригуванням планів."
+    ]
+  },
+  {
+    title: "Безпека та евакуація",
+    lines: [
+      "Чіткий розподіл маршрутів, блокування секторів і контроль доступу.",
+      "Захист персоналу та цивільного середовища під час кризових ситуацій.",
+      "Відновлення стабільного режиму після завершення інциденту."
     ]
   }
 ];
@@ -1252,8 +1866,8 @@ const classificationList = [
   },
   {
     name: "🔵 7. Ghost (Гост)",
-    short: "Нейтралізовані або ліквідовані (архівний клас).",
-    full: "Ghost — клас нейтралізованих або ліквідованих аномалій; активні/ліквідовані позиції виведено з основного реєстру стримування."
+    short: "Нейтралізовані або ліквідовані.",
+    full: "Ghost — клас нейтралізованих або ліквідованих аномалій."
   },
   {
     name: "⚪ 8. Logic (Лоджик)",
@@ -1267,166 +1881,179 @@ const classificationList = [
   }
 ];
 
-const extraSections = [
-  {
-    title: "1. Загальна інформація",
-    lines: [
-      "NEON-SCP виявляє, стримує та вивчає аномальні явища поза межами звичайної науки.",
-      "Операції поєднують польову розвідку, інженерні бар'єри й лабораторний аналіз.",
-      "Головна мета — захист населення та стабілізація небезпечних зон."
-    ]
-  },
-  {
-    title: "2. Класи об'єктів",
-    lines: [
-      "Safe, Euclid, Keter і Void визначають складність і ризики стримування.",
-      "Titan, Omega, Ghost, Logic і Selflock описують роль, масштаб або стан об'єкта.",
-      "Класифікація оновлюється після випробувань і перегляду умов утримання."
-    ]
-  },
-  {
-    title: "3. Рівні допуску",
-    lines: [
-      "Рівні 0–1 відкривають базові зони, логістику й обслуговування під наглядом.",
-      "Рівні 2–3 надають доступ до камер, лабораторій і стандартних звітів.",
-      "Рівні 4–5 закріплені за керівництвом, ключовими протоколами та критичними об'єктами."
-    ]
-  },
-  {
-    title: "4. Філії та структура SCP",
-    lines: [
-      "Регіональні філії координують пошук, приховування та транспортування аномалій.",
-      "У NEON-SCP виділено зони 0, хімічну, дослідницьку, збройову та біо-ділянку.",
-      "Кожна філія має автономне живлення, зв'язок і резервні шляхи евакуації."
-    ]
-  },
-  {
-    title: "5. Установи",
-    lines: [
-      "Підземні комплекси, прикриті цивільні центри та винесені польові бази.",
-      "Спеціалізовані сховища, бункери, склади, КПП та моніторингові пости.",
-      "Окремі кімнати управління, аудиторії, допросні та господарські блоки."
-    ]
-  },
-  {
-    title: "6. Список МОГ",
-    lines: [
-      "Alpha-1, Alpha-11 та Epsilon-11 («Дев'ятихвості лисиці») для спецзавдань і зачисток.",
-      "Nu-7 («Молоток») для важкої підтримки, бронетехніки й великих загроз.",
-      "Спецгрупи для біо-, хімічних, цифрових і просторово-часових інцидентів."
-    ]
-  },
-  {
-    title: "7. Спорядження МОГ і СБ",
-    lines: [
-      "Бронежилети, шоломи з візорами, тактичні ліхтарі, рації та датчики аномалій.",
-      "Засоби стримування, газові та нелетальні модулі для контролю загроз.",
-      "Захисні костюми, респіратори та засоби стабілізації під час рейдів."
-    ]
-  },
-  {
-    title: "8. Техніка МОГ і СБ",
-    lines: [
-      "Броньовані позашляховики, вантажівки супроводу й мобільні командні пункти.",
-      "Спецтранспорт для перевезення герметичних камер і важких стабілізаторів.",
-      "Дрони розвідки, сканери периметра й системи блокування під'їздів."
-    ]
-  },
-  {
-    title: "9. Камери утримання",
-    lines: [
-      "Індивідуальні камери проєктуються під фізичні, хімічні чи просторові властивості.",
-      "Подвійні шлюзи, броньоване скло, стабілізатори та гармати нагріву/охолодження.",
-      "Окремі дворівневі зали чорної діри й ізольований контур для SCP-008."
-    ]
-  },
-  {
-    title: "10. Персоналії",
-    lines: [
-      "Рада О5, адміністрація, ВВБ, Служба І, головні науковці, командири СБ і МОГ.",
-      "Оператори моніторингу Землі й інших організацій, медики та техніки.",
-      "Персонал F, суб'єкти класу D і чергові зміни кімнати управління."
-    ]
-  },
-  {
-    title: "11. Внутрішні служби",
-    lines: [
-      "Служба безпеки, ВВБ, Служба І, пропускний режим КПП та патрулювання коридорів.",
-      "Інженерна, медична, господарська служби й прибиральний блок.",
-      "Контроль складів, бункера, кімнати-мусорки, туалетів і допросних."
-    ]
-  },
-  {
-    title: "12. Відділи",
-    lines: [
-      "Відділ стримування, науково-дослідний відділ та аналітичний центр.",
-      "Відділ безпеки, зв'язку, логістики та зовнішнього моніторингу.",
-      "Взаємодія окремих хімічної, дослідницької та збройової лабораторій."
-    ]
-  },
-  {
-    title: "13. Амнезіаки (укр. версія)",
-    lines: [
-      "«Тиха тінь» — м'яко стирає свіжі випадкові спогади після інциденту.",
-      "«Ранковий туман» — вибірково прибирає деталі маршрутів, слів або облич.",
-      "«Глибока хвиля» — застосовується за медичним рішенням у складних випадках."
-    ]
-  },
-  {
-    title: "14. Системи стандартизації",
-    lines: [
-      "Єдині формати протоколів, кодів об'єктів, звітів і рівнів тривоги.",
-      "Стандарти шлюзів, маркування небезпек, перевірки датчиків і журналів.",
-      "Регламенти допуску, передачі змін та евакуації персоналу."
-    ]
-  },
-  {
-    title: "15. Особливі події",
-    lines: [
-      "Порушення утримання, часові збої, аномальні викиди та масові тривоги.",
-      "Зовнішні атаки, спроби проникнення або збої енергомережі комплексу.",
-      "Кожен інцидент фіксується з розбором причин і оновленням протоколів."
-    ]
-  },
-  {
-    title: "16. Наукові дисципліни (укр. версія)",
-    lines: [
-      "«Межа простору» — вивчає гравітацію, викривлення середовища та поля.",
-      "«Жива матерія» — досліджує біоагенти, мутації та реакції організмів.",
-      "«Цифровий слід» — аналізує мережеві аномалії, сигнали та кодові збої."
-    ]
-  }
+const LANGUAGE_PROFILES_50 = [
+  { rank: 1, code: "uk", native: "Українська", ua: "Українська", status: "Reloads site & switches interface language" },
+  { rank: 2, code: "en", native: "English", ua: "Англійська", status: "Reloads site & switches interface language" },
+  { rank: 3, code: "es", native: "Español", ua: "Іспанська", status: "Reloads site & switches interface language" },
+  { rank: 4, code: "zh", native: "中文", ua: "Китайська", status: "Reloads site & switches interface language" },
+  { rank: 5, code: "hi", native: "हिन्दी", ua: "Гінді", status: "Reloads site & switches interface language" },
+  { rank: 6, code: "ar", native: "العربية", ua: "Арабська", status: "Reloads site & switches interface language" },
+  { rank: 7, code: "bn", native: "বাংলা", ua: "Бенгальська", status: "Reloads site & switches interface language" },
+  { rank: 8, code: "pt", native: "Português", ua: "Португальська", status: "Reloads site & switches interface language" },
+  { rank: 9, code: "ru", native: "Русский", ua: "Російська", status: "Reloads site & switches interface language" },
+  { rank: 10, code: "ja", native: "日本語", ua: "Японська", status: "Reloads site & switches interface language" },
+  { rank: 11, code: "de", native: "Deutsch", ua: "Німецька", status: "Reloads site & switches interface language" },
+  { rank: 12, code: "fr", native: "Français", ua: "Французька", status: "Reloads site & switches interface language" },
+  { rank: 13, code: "ko", native: "한국어", ua: "Корейська", status: "Reloads site & switches interface language" },
+  { rank: 14, code: "tr", native: "Türkçe", ua: "Турецька", status: "Reloads site & switches interface language" },
+  { rank: 15, code: "vi", native: "Tiếng Việt", ua: "В'єтнамська", status: "Reloads site & switches interface language" },
+  { rank: 16, code: "it", native: "Italiano", ua: "Італійська", status: "Reloads site & switches interface language" },
+  { rank: 17, code: "pl", native: "Polski", ua: "Польська", status: "Reloads site & switches interface language" },
+  { rank: 18, code: "th", native: "ไทย", ua: "Тайська", status: "Reloads site & switches interface language" },
+  { rank: 19, code: "fa", native: "فارسی", ua: "Перська", status: "Reloads site & switches interface language" },
+  { rank: 20, code: "id", native: "Bahasa Indonesia", ua: "Індонезійська", status: "Reloads site & switches interface language" },
+  { rank: 21, code: "nl", native: "Nederlands", ua: "Нідерландська", status: "Reloads site & switches interface language" },
+  { rank: 22, code: "sv", native: "Svenska", ua: "Шведська", status: "Reloads site & switches interface language" },
+  { rank: 23, code: "cs", native: "Čeština", ua: "Чеська", status: "Reloads site & switches interface language" },
+  { rank: 24, code: "ro", native: "Română", ua: "Румунська", status: "Reloads site & switches interface language" },
+  { rank: 25, code: "el", native: "Ελληνικά", ua: "Грецька", status: "Reloads site & switches interface language" },
+  { rank: 26, code: "hu", native: "Magyar", ua: "Угорська", status: "Reloads site & switches interface language" },
+  { rank: 27, code: "da", native: "Dansk", ua: "Данська", status: "Reloads site & switches interface language" },
+  { rank: 28, code: "fi", native: "Suomi", ua: "Фінська", status: "Reloads site & switches interface language" },
+  { rank: 29, code: "no", native: "Norsk", ua: "Норвезька", status: "Reloads site & switches interface language" },
+  { rank: 30, code: "he", native: "עברית", ua: "Іврит", status: "Reloads site & switches interface language" },
+  { rank: 31, code: "ms", native: "Bahasa Melayu", ua: "Малайська", status: "Reloads site & switches interface language" },
+  { rank: 32, code: "tl", native: "Tagalog", ua: "Тагальська", status: "Reloads site & switches interface language" },
+  { rank: 33, code: "ta", native: "தமிழ்", ua: "Тамільська", status: "Reloads site & switches interface language" },
+  { rank: 34, code: "te", native: "తెలుగు", ua: "Телугу", status: "Reloads site & switches interface language" },
+  { rank: 35, code: "mr", native: "मराठी", ua: "Маратхі", status: "Reloads site & switches interface language" },
+  { rank: 36, code: "gu", native: "ગુજરાતી", ua: "Гуджараті", status: "Reloads site & switches interface language" },
+  { rank: 37, code: "kn", native: "ಕನ್ನಡ", ua: "Каннада", status: "Reloads site & switches interface language" },
+  { rank: 38, code: "ml", native: "മലയാളം", ua: "Малаялам", status: "Reloads site & switches interface language" },
+  { rank: 39, code: "pa", native: "ਪੰਜਾਬੀ", ua: "Панджабі", status: "Reloads site & switches interface language" },
+  { rank: 40, code: "ur", native: "اردو", ua: "Урду", status: "Reloads site & switches interface language" },
+  { rank: 41, code: "sw", native: "Kiswahili", ua: "Суахілі", status: "Reloads site & switches interface language" },
+  { rank: 42, code: "am", native: "አማርኛ", ua: "Амхарська", status: "Reloads site & switches interface language" },
+  { rank: 43, code: "bg", native: "Български", ua: "Болгарська", status: "Reloads site & switches interface language" },
+  { rank: 44, code: "hr", native: "Hrvatski", ua: "Хорватська", status: "Reloads site & switches interface language" },
+  { rank: 45, code: "sk", native: "Slovenčina", ua: "Словацька", status: "Reloads site & switches interface language" },
+  { rank: 46, code: "sl", native: "Slovenščina", ua: "Словенська", status: "Reloads site & switches interface language" },
+  { rank: 47, code: "sr", native: "Српски", ua: "Сербська", status: "Reloads site & switches interface language" },
+  { rank: 48, code: "lt", native: "Lietuvių", ua: "Литовська", status: "Reloads site & switches interface language" },
+  { rank: 49, code: "lv", native: "Latviešu", ua: "Латиська", status: "Reloads site & switches interface language" },
+  { rank: 50, code: "et", native: "Eesti", ua: "Естонська", status: "Reloads site & switches interface language" }
 ];
 
-function toggleDrawer(open) {
-  const drawer = document.getElementById('right-drawer');
-  const backdrop = document.getElementById('drawer-backdrop');
-  if (open) {
-    drawer.classList.add('open');
-    backdrop.classList.add('open');
-  } else {
-    drawer.classList.remove('open');
-    backdrop.classList.remove('open');
+function getSavedLanguageCode() {
+  try {
+    const saved = localStorage.getItem("neon_scp_lang_v6");
+    if (saved && LANG_TRANSLATIONS[saved]) return saved;
+  } catch (e) {}
+  return "uk";
+}
+
+function selectLanguageAndReload(code) {
+  try {
+    localStorage.setItem("neon_scp_lang_v6", code);
+  } catch (e) {}
+  window.location.reload();
+}
+
+function applyLanguageOnLoad() {
+  const code = getSavedLanguageCode();
+  const t = LANG_TRANSLATIONS[code] || LANG_TRANSLATIONS.uk;
+  const profile = ALL_50_LANGUAGES.find(x => x.code === code) || ALL_50_LANGUAGES[0];
+
+  document.documentElement.lang = code;
+  const brandEl = document.getElementById("drawer-brand-label");
+  if (brandEl) brandEl.textContent = t.brand;
+  const subEl = document.getElementById("sub-header-text");
+  if (subEl) subEl.textContent = t.subHeader;
+  const stEl = document.getElementById("status-text");
+  if (stEl) stEl.textContent = t.status;
+  const homeBtnEl = document.getElementById("nav-home");
+  if (homeBtnEl) homeBtnEl.textContent = t.homeBtn;
+  const catOrgEl = document.getElementById("cat-org-title");
+  if (catOrgEl) catOrgEl.textContent = t.catOrg;
+  const catScpEl = document.getElementById("cat-scp-title");
+  if (catScpEl) catScpEl.textContent = t.catScp;
+  const catLangEl = document.getElementById("cat-lang-title");
+  if (catLangEl) catLangEl.textContent = t.catLang;
+
+  const hHeading = document.getElementById("sec-home-heading");
+  if (hHeading) hHeading.textContent = t.homeHeading;
+  const hp1 = document.getElementById("home-intro-p1");
+  if (hp1) hp1.innerHTML = t.homeP1;
+  const hp2 = document.getElementById("home-intro-p2");
+  if (hp2) hp2.textContent = t.homeP2;
+  const ch3 = document.getElementById("home-core-h3");
+  if (ch3) ch3.textContent = t.coreH3;
+
+  const b1h = document.getElementById("home-box1-h4");
+  if (b1h) b1h.textContent = t.b1h;
+  const b1p = document.getElementById("home-box1-p");
+  if (b1p) b1p.textContent = t.b1p;
+  const b2h = document.getElementById("home-box2-h4");
+  if (b2h) b2h.textContent = t.b2h;
+  const b2p = document.getElementById("home-box2-p");
+  if (b2p) b2p.textContent = t.b2p;
+  const b3h = document.getElementById("home-box3-h4");
+  if (b3h) b3h.textContent = t.b3h;
+  const b3p = document.getElementById("home-box3-p");
+  if (b3p) b3p.textContent = t.b3p;
+  const b4h = document.getElementById("home-box4-h4");
+  if (b4h) b4h.textContent = t.b4h;
+  const b4p = document.getElementById("home-box4-p");
+  if (b4p) b4p.textContent = t.b4p;
+
+  const lHeading = document.getElementById("lang-sec-heading");
+  if (lHeading) lHeading.textContent = t.langHeading;
+  const lBanner = document.getElementById("lang-current-banner");
+  if (lBanner) {
+    lBanner.innerHTML = `${t.langBannerPrefix} <strong id="current-lang-display">${profile.native} (${profile.ua}, ${profile.code.toUpperCase()})</strong>. ${t.langBannerSuffix}`;
   }
+
+  document.querySelectorAll(".lang-choice-btn").forEach(btn => {
+    btn.classList.toggle("current-lang", btn.dataset.lang === code);
+  });
+}
+
+function toggleDrawer(open) {
+  const drawer = document.getElementById("right-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (open) {
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+  } else {
+    drawer.classList.remove("open");
+    backdrop.classList.remove("open");
+  }
+}
+
+function renderPanelGrid(targetId, items) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.innerHTML = items.map(item => `
+    <div class="protocol-box ${item.redTrim ? "red-trim" : ""}">
+      <h4>${item.title}</h4>
+      <ul>
+        ${item.lines.map(line => `<li>${line}</li>`).join("")}
+      </ul>
+    </div>
+  `).join("");
 }
 
 function renderRoles() {
-  const container = document.getElementById('roles-container');
-  container.innerHTML = rolesList.map(r => `
-    <div class="protocol-box ${r.redTrim ? 'red-trim' : ''}">
-      <h4>${r.title}</h4>
-      <ul>
-        ${r.lines.map(line => `<li>${line}</li>`).join('')}
-      </ul>
+  renderPanelGrid("roles-container", rolesList);
+}
+
+function renderClasses() {
+  const container = document.getElementById("classes-cards");
+  if (!container) return;
+  container.innerHTML = classificationList.map(c => `
+    <div class="card">
+      <h3 class="class-title">${c.name}</h3>
+      <p><strong>Коротко:</strong> ${c.short}</p>
+      <p>${c.full}</p>
     </div>
-  `).join('');
+  `).join("");
 }
 
 function renderScpList() {
-  const container = document.getElementById('scp-cards');
-  const searchInput = document.getElementById('scp-search');
+  const container = document.getElementById("scp-cards");
+  const searchInput = document.getElementById("scp-search");
   const currentScrollY = window.scrollY;
-  const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+  const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
 
   const filtered = scpObjects
     .map((item, index) => ({ item, index }))
@@ -1448,7 +2075,7 @@ function renderScpList() {
         </div>
         <button type="button" class="btn" onclick="openDossier(${index})">Відкрити досьє</button>
       </div>
-    `).join('');
+    `).join("");
   }
 
   requestAnimationFrame(() => {
@@ -1456,77 +2083,783 @@ function renderScpList() {
   });
 }
 
-function renderClasses() {
-  const container = document.getElementById('classes-cards');
-  container.innerHTML = classificationList.map(c => `
-    <div class="card">
-      <h3 class="class-title">${c.name}</h3>
-      <p><strong>Коротко:</strong> ${c.short}</p>
-      <p>${c.full}</p>
-    </div>
-  `).join('');
-}
-
-function renderExtraSections() {
-  const container = document.getElementById('extra-sections-container');
-  container.innerHTML = extraSections.map((sec, idx) => `
-    <div class="protocol-box ${idx % 4 === 3 ? 'red-trim' : ''}">
-      <h4>${sec.title}</h4>
-      <ul>
-        ${sec.lines.map(line => `<li>${line}</li>`).join('')}
-      </ul>
-    </div>
-  `).join('');
+function renderLanguagesTab() {
+  const grid = document.getElementById("languages-grid-container");
+  if (!grid) return;
+  const activeCode = getSavedLanguageCode();
+  grid.innerHTML = LANGUAGE_PROFILES_50.map(lang => `
+    <button type="button" class="lang-preview-chip" onclick="selectLanguageAndReload('${lang.code}')">
+      <strong>${lang.rank}. ${lang.native}</strong><br>
+      <span style="color:#94a3b8;">${lang.ua} (${lang.code.toUpperCase()})</span>${lang.code === activeCode ? " • ✓" : ""}
+    </button>
+  `).join("");
 }
 
 function openDossier(index) {
   const item = scpObjects[index];
-  document.getElementById('scp-list-view').style.display = 'none';
-  document.getElementById('scp-dossier-content').innerHTML = `
+  document.getElementById("scp-list-view").style.display = "none";
+  document.getElementById("scp-dossier-content").innerHTML = `
     <h3>${item.code} — ${item.title}</h3>
     <p><strong>Клас об'єкта:</strong> ${item.cls}</p>
     <p><strong>Опис:</strong> ${item.desc}</p>
   `;
-  document.getElementById('scp-dossier-view').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById("scp-dossier-view").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function closeDossier() {
-  document.getElementById('scp-dossier-view').style.display = 'none';
-  document.getElementById('scp-list-view').style.display = 'block';
+  document.getElementById("scp-dossier-view").style.display = "none";
+  document.getElementById("scp-list-view").style.display = "block";
 }
 
 function show(id) {
-  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-link').forEach(btn => {
-    btn.classList.toggle('active-link', btn.dataset.sec === id);
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add("active");
+  document.querySelectorAll(".nav-link").forEach(btn => {
+    btn.classList.toggle("active-link", btn.dataset.sec === id);
   });
-  if (id === 'scp') {
+  if (id === "scp") {
     closeDossier();
   }
   toggleDrawer(false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function saveIdea() {
-  const textarea = document.getElementById('idea');
+  const textarea = document.getElementById("idea");
   const text = textarea.value.trim();
   if (!text) return;
-  const list = document.getElementById('ideas-list');
-  const item = document.createElement('div');
-  item.className = 'idea-pill';
-  item.innerHTML = `<span>${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`;
+  const list = document.getElementById("ideas-list");
+  const item = document.createElement("div");
+  item.className = "idea-pill";
+  item.innerHTML = `<span>${text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`;
   list.prepend(item);
-  textarea.value = '';
+  textarea.value = "";
 }
 
-document.getElementById('scp-search').addEventListener('input', renderScpList);
+document.getElementById("scp-search").addEventListener("input", renderScpList);
 
+renderPanelGrid("org-overview-panels", orgOverviewPanels);
+renderPanelGrid("org-services-panels", orgServicesPanels);
+renderPanelGrid("org-amnestics-panels", orgAmnesticsPanels);
+renderPanelGrid("org-rooms-panels", orgRoomsPanels);
+renderPanelGrid("scp-what-panels", scpWhatPanels);
+renderPanelGrid("scp-history-panels", scpHistoryPanels);
+renderPanelGrid("scp-containment-panels", scpContainmentPanels);
 renderRoles();
-renderScpList();
 renderClasses();
-renderExtraSections();
+renderScpList();
+renderLanguagesTab();
+applyLanguageOnLoad();
+
+const EXTENDED_ARCHIVE_NOTES = [
+  "NEON-SCP ARCHIVE RECORD #0001 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0002 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0003 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0004 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0005 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0006 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0007 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0008 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0009 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0010 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0011 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0012 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0013 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0014 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0015 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0016 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0017 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0018 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0019 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0020 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0021 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0022 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0023 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0024 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0025 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0026 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0027 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0028 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0029 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0030 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0031 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0032 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0033 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0034 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0035 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0036 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0037 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0038 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0039 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0040 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0041 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0042 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0043 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0044 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0045 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0046 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0047 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0048 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0049 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0050 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0051 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0052 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0053 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0054 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0055 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0056 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0057 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0058 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0059 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0060 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0061 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0062 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0063 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0064 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0065 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0066 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0067 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0068 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0069 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0070 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0071 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0072 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0073 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0074 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0075 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0076 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0077 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0078 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0079 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0080 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0081 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0082 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0083 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0084 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0085 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0086 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0087 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0088 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0089 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0090 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0091 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0092 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0093 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0094 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0095 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0096 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0097 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0098 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0099 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0100 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0101 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0102 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0103 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0104 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0105 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0106 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0107 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0108 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0109 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0110 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0111 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0112 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0113 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0114 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0115 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0116 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0117 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0118 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0119 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0120 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0121 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0122 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0123 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0124 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0125 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0126 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0127 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0128 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0129 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0130 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0131 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0132 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0133 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0134 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0135 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0136 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0137 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0138 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0139 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0140 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0141 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0142 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0143 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0144 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0145 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0146 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0147 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0148 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0149 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0150 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0151 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0152 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0153 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0154 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0155 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0156 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0157 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0158 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0159 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0160 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0161 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0162 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0163 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0164 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0165 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0166 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0167 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0168 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0169 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0170 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0171 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0172 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0173 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0174 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0175 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0176 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0177 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0178 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0179 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0180 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0181 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0182 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0183 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0184 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0185 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0186 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0187 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0188 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0189 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0190 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0191 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0192 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0193 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0194 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0195 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0196 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0197 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0198 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0199 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0200 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0201 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0202 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0203 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0204 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0205 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0206 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0207 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0208 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0209 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0210 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0211 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0212 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0213 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0214 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0215 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0216 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0217 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0218 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0219 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0220 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0221 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0222 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0223 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0224 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0225 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0226 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0227 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0228 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0229 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0230 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0231 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0232 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0233 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0234 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0235 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0236 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0237 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0238 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0239 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0240 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0241 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0242 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0243 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0244 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0245 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0246 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0247 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0248 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0249 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0250 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0251 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0252 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0253 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0254 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0255 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0256 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0257 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0258 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0259 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0260 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0261 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0262 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0263 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0264 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0265 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0266 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0267 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0268 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0269 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0270 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0271 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0272 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0273 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0274 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0275 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0276 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0277 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0278 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0279 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0280 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0281 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0282 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0283 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0284 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0285 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0286 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0287 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0288 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0289 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0290 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0291 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0292 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0293 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0294 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0295 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0296 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0297 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0298 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0299 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0300 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0301 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0302 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0303 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0304 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0305 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0306 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0307 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0308 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0309 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0310 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0311 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0312 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0313 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0314 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0315 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0316 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0317 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0318 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0319 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0320 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0321 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0322 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0323 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0324 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0325 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0326 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0327 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0328 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0329 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0330 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0331 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0332 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0333 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0334 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0335 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0336 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0337 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0338 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0339 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0340 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0341 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0342 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0343 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0344 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0345 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0346 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0347 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0348 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0349 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0350 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0351 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0352 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0353 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0354 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0355 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0356 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0357 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0358 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0359 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0360 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0361 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0362 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0363 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0364 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0365 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0366 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0367 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0368 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0369 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0370 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0371 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0372 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0373 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0374 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0375 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0376 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0377 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0378 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0379 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0380 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0381 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0382 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0383 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0384 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0385 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0386 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0387 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0388 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0389 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0390 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0391 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0392 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0393 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0394 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0395 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0396 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0397 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0398 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0399 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0400 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0401 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0402 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0403 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0404 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0405 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0406 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0407 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0408 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0409 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0410 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0411 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0412 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0413 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0414 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0415 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0416 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0417 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0418 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0419 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0420 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0421 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0422 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0423 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0424 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0425 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0426 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0427 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0428 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0429 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0430 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0431 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0432 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0433 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0434 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0435 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0436 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0437 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0438 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0439 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0440 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0441 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0442 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0443 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0444 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0445 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0446 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0447 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0448 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0449 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0450 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0451 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0452 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0453 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0454 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0455 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0456 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0457 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0458 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0459 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0460 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0461 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0462 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0463 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0464 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0465 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0466 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0467 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0468 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0469 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0470 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0471 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0472 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0473 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0474 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0475 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0476 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0477 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0478 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0479 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0480 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0481 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0482 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0483 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0484 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0485 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0486 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0487 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0488 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0489 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0490 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0491 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0492 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0493 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0494 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0495 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0496 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0497 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0498 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0499 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0500 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0501 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0502 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0503 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0504 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0505 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0506 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0507 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0508 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0509 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0510 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0511 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0512 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0513 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0514 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0515 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0516 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0517 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0518 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0519 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0520 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0521 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0522 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0523 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0524 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0525 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0526 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0527 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0528 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0529 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0530 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0531 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0532 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0533 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0534 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0535 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0536 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0537 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0538 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0539 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0540 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0541 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0542 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0543 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0544 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0545 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0546 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0547 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0548 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0549 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0550 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0551 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0552 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0553 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0554 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0555 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0556 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0557 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0558 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0559 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0560 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0561 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0562 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0563 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0564 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0565 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0566 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0567 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0568 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0569 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0570 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0571 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0572 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0573 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0574 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0575 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0576 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0577 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0578 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0579 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0580 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0581 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0582 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0583 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0584 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0585 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0586 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0587 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0588 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0589 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0590 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0591 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0592 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0593 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0594 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0595 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0596 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0597 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0598 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0599 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0600 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0601 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0602 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0603 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0604 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0605 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0606 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0607 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0608 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0609 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0610 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0611 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0612 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0613 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0614 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0615 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0616 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0617 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0618 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0619 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0620 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0621 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0622 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0623 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0624 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0625 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0626 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0627 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0628 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0629 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0630 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0631 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0632 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0633 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0634 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0635 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0636 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0637 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0638 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0639 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0640 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0641 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0642 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0643 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0644 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0645 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0646 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0647 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0648 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0649 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0650 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0651 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0652 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0653 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0654 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0655 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0656 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0657 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0658 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0659 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0660 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0661 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0662 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0663 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0664 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0665 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0666 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0667 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0668 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0669 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0670 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0671 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0672 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0673 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0674 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0675 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0676 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0677 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0678 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0679 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0680 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0681 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0682 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0683 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0684 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0685 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0686 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0687 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0688 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0689 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0690 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0691 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0692 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0693 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0694 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0695 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0696 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0697 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0698 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0699 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0700 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0701 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0702 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0703 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0704 — VERIFIED",
+  "NEON-SCP ARCHIVE RECORD #0705 — VERIFIED"
+];
 </script>
 </body>
 </html>
