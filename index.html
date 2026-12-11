@@ -5,66 +5,294 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEON-SCP | Офіційний архів</title>
 <style>
+:root {
+  --bg-dark: #0a0e14;
+  --bg-panel: #111822;
+  --bg-card: #161f2c;
+  --neon-blue: #00b7ff;
+  --neon-red: #ff2e4c;
+  --neon-white: #f2f7ff;
+  --neon-gray: #8f9bb3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #101419;
-  color: white;
-  font-family: Arial, sans-serif;
+  background: var(--bg-dark);
+  color: var(--neon-white);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow-x: hidden;
 }
+
+/* Неонове періодичне мерехтіння / згасання */
+@keyframes flickerBlue {
+  0%, 100% { text-shadow: 0 0 8px rgba(0, 183, 255, 0.8), 0 0 18px rgba(0, 183, 255, 0.35); opacity: 1; }
+  47% { opacity: 1; }
+  48% { text-shadow: none; opacity: 0.45; }
+  49% { text-shadow: 0 0 8px rgba(0, 183, 255, 0.8); opacity: 1; }
+  82% { opacity: 1; }
+  83% { text-shadow: none; opacity: 0.35; }
+  84% { opacity: 1; }
+}
+
+@keyframes flickerRedBorder {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
+  61% { box-shadow: 0 0 10px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
+  62% { box-shadow: none; border-color: #4a2029; }
+  63% { box-shadow: 0 0 10px rgba(255, 46, 76, 0.45); border-color: var(--neon-red); }
+}
+
+@keyframes flickerWhiteDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #ffffff; }
+  35% { opacity: 0.2; box-shadow: none; }
+  37% { opacity: 1; box-shadow: 0 0 8px #ffffff; }
+}
+
 header {
-  background: #171f28;
-  padding: 25px;
+  position: relative;
+  background: linear-gradient(180deg, #131c28 0%, #0d131b 100%);
+  padding: 26px 68px 22px 20px;
   text-align: center;
-  border-bottom: 3px solid #00aaff;
+  border-bottom: 2px solid var(--neon-blue);
+  box-shadow: 0 2px 18px rgba(0, 183, 255, 0.18);
 }
-h1 { color: #00aaff; margin-bottom: 8px; }
-nav {
+
+h1 {
+  color: var(--neon-blue);
+  margin: 0 0 6px;
+  letter-spacing: 2px;
+  animation: flickerBlue 7s infinite;
+}
+
+.sub-header {
+  margin: 3px 0;
+  color: var(--neon-gray);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid #384457;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--neon-white);
+  background: rgba(17, 24, 34, 0.8);
+}
+
+.dot-red {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red);
+}
+
+.dot-white {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: flickerWhiteDot 5s infinite;
+}
+
+/* Кругла кнопка з трьома лініями справа */
+.menu-circle-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #111822;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.45);
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  background: #202a35;
-}
-nav button {
-  background: none;
-  color: white;
-  border: none;
-  padding: 15px;
-  font-size: 16px;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
+  padding: 0;
 }
-nav button:hover { background: #0077aa; }
-main { padding: 22px; max-width: 850px; margin: auto; }
-section { display: none; }
-section.active { display: block; }
+
+.menu-circle-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--neon-white);
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.menu-circle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Затемнення фону при відкритті меню */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 11, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  z-index: 1050;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Права висувна панель (рівно 0.55s) */
+.right-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 270px;
+  max-width: 82vw;
+  height: 100vh;
+  background: #0f1620;
+  border-left: 2px solid var(--neon-blue);
+  box-shadow: -8px 0 28px rgba(0, 183, 255, 0.25);
+  transform: translateX(100%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1200;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.right-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2b384b;
+  margin-bottom: 6px;
+}
+
+.drawer-head span {
+  color: var(--neon-blue);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.close-drawer-btn {
+  background: transparent;
+  border: 1px solid var(--neon-red);
+  color: var(--neon-white);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.right-drawer button.nav-link {
+  background: #161f2c;
+  color: var(--neon-white);
+  border: 1px solid #293648;
+  border-left: 3px solid var(--neon-blue);
+  padding: 13px 14px;
+  text-align: left;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.right-drawer button.nav-link:hover,
+.right-drawer button.nav-link.active-link {
+  background: #1b293b;
+  border-left-color: var(--neon-red);
+  box-shadow: 0 0 10px rgba(0, 183, 255, 0.25);
+}
+
+main {
+  padding: 20px;
+  max-width: 960px;
+  margin: auto;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  color: var(--neon-white);
+  border-bottom: 1px solid #2a374a;
+  padding-bottom: 8px;
+}
+
 .card {
-  background: #202a35;
+  background: var(--bg-card);
   padding: 18px;
-  margin: 15px 0;
-  border-left: 4px solid #00aaff;
-  border-radius: 4px;
+  margin: 14px 0;
+  border: 1px solid #283548;
+  border-left: 4px solid var(--neon-blue);
+  border-radius: 6px;
 }
+
+.card.alert-red {
+  border-left: 4px solid var(--neon-red);
+  animation: flickerRedBorder 8s infinite;
+}
+
 .section-divider {
   border: none;
-  border-top: 2px dashed #00aaff;
+  border-top: 2px dashed var(--neon-blue);
   margin: 28px 0;
-  opacity: 0.75;
+  opacity: 0.7;
 }
+
 .search-box {
   width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
-  margin: 12px 0 6px;
-  background: #171f28;
-  color: white;
-  border: 1px solid #00aaff;
-  border-radius: 4px;
+  padding: 13px 14px;
+  margin: 12px 0 10px;
+  background: #111822;
+  color: var(--neon-white);
+  border: 1px solid var(--neon-blue);
+  border-radius: 6px;
   font-size: 16px;
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 183, 255, 0.15);
 }
+
+.search-box:focus {
+  border-color: var(--neon-white);
+  box-shadow: 0 0 14px rgba(0, 183, 255, 0.35);
+}
+
+/* Контейнер списку SCP з мінімальною висотою, щоб не стрибав скрол */
+#scp-cards {
+  min-height: 320px;
+}
+
 .scp-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+
 .scp-header {
   display: flex;
   justify-content: space-between;
@@ -72,77 +300,217 @@ section.active { display: block; }
   flex-wrap: wrap;
   gap: 10px;
 }
+
 .scp-code {
-  color: #00aaff;
+  color: var(--neon-blue);
   font-weight: bold;
   font-size: 18px;
 }
+
 .scp-class {
-  background: #101419;
-  border: 1px solid #00aaff;
-  color: #7ad3ff;
+  background: #0d131b;
+  border: 1px solid #3c4d66;
+  color: var(--neon-white);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 13px;
 }
+
 .btn {
   background: #0077aa;
-  color: white;
-  border: none;
+  color: var(--neon-white);
+  border: 1px solid var(--neon-blue);
   padding: 10px 14px;
-  border-radius: 4px;
+  border-radius: 5px;
   font-size: 14px;
   cursor: pointer;
   align-self: flex-start;
 }
-.btn:hover { background: #0099dd; }
+
+.btn:hover {
+  background: #0095d6;
+}
+
 .dossier {
-  background: #171f28;
-  border: 1px solid #00aaff;
-  border-left: 5px solid #00aaff;
+  background: #131b26;
+  border: 1px solid var(--neon-blue);
+  border-left: 5px solid var(--neon-red);
   padding: 20px;
   margin-top: 15px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
-.dossier p, .card p {
-  line-height: 1.5;
+
+.dossier p, .card p, .card li {
+  line-height: 1.55;
+  color: #dce5f2;
 }
+
 .class-title {
-  color: #00aaff;
+  color: var(--neon-blue);
   font-size: 18px;
   font-weight: bold;
   margin-top: 0;
 }
+
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.org-box {
+  background: #111822;
+  border: 1px solid #2d3c52;
+  border-top: 2px solid var(--neon-blue);
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.org-box h4 {
+  margin: 0 0 8px;
+  color: var(--neon-white);
+}
+
+/* 2D Карта комплексу + легенда збоку */
+.base-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .base-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blueprint-wrap {
+  background: #f4f6f9;
+  color: #111827;
+  border: 2px solid var(--neon-blue);
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 0 18px rgba(0, 183, 255, 0.25);
+  overflow-x: auto;
+}
+
+.blueprint-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 15px;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.legend-panel {
+  background: #131b26;
+  border: 1px solid #2e3d54;
+  border-left: 4px solid var(--neon-red);
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.legend-panel h3 {
+  margin-top: 0;
+  color: var(--neon-blue);
+  font-size: 17px;
+}
+
+.legend-item {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #243042;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #d7e1ef;
+}
+
+.legend-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.door-badge {
+  display: inline-block;
+  background: #ff2e4c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
 </style>
 </head>
 <body>
-<header>
-<h1>NEON-SCP</h1>
-<p>Об'єднана організація NEON та SCP</p>
-<p>СИСТЕМА АРХІВУ ТА ДОСЛІДЖЕНЬ</p>
-</header>
 
-<nav>
-<button onclick="show('home')">Головна</button>
-<button onclick="show('scp')">Архів SCP</button>
-<button onclick="show('base')">База</button>
-<button onclick="show('o5')">Рада O5</button>
-<button onclick="show('ideas')">Пропозиції</button>
-</nav>
+<button class="menu-circle-btn" onclick="toggleDrawer(true)" aria-label="Відкрити меню">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+
+<aside id="right-drawer" class="right-drawer">
+  <div class="drawer-head">
+    <span>НАВІГАЦІЯ NEON-SCP</span>
+    <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <button class="nav-link active-link" data-sec="home" onclick="show('home')">Головна</button>
+  <button class="nav-link" data-sec="scp" onclick="show('scp')">Архів SCP</button>
+  <button class="nav-link" data-sec="base" onclick="show('base')">База (2D Карта)</button>
+  <button class="nav-link" data-sec="ideas" onclick="show('ideas')">Пропозиції</button>
+</aside>
+
+<header>
+  <h1>NEON-SCP</h1>
+  <p class="sub-header">ОБ'ЄДНАНА НАУКОВО-ВІЙСЬКОВА СТРУКТУРА NEON ТА SCP</p>
+  <div class="status-bar">
+    <span class="dot-red"></span>
+    <span>РЕЖИМ СЕКРЕТНОСТІ: АКТИВНИЙ</span>
+    <span class="dot-white"></span>
+  </div>
+</header>
 
 <main>
 <section id="home" class="active">
   <h2>Вітаємо в NEON-SCP</h2>
   <div class="card">
-    Це офіційний інформаційний портал нашої організації.
+    <p>Це закритий інформаційний портал об'єднаної організації <strong>NEON-SCP</strong>. Тут зібрані протоколи стримування, реєстр зареєстрованих аномалій, схема підземного комплексу та правила роботи персоналу.</p>
+  </div>
+
+  <div class="card alert-red">
+    <h3 style="margin-top:0; color:#f2f7ff;">Про організацію NEON-SCP</h3>
+    <p><strong>NEON-SCP</strong> — автономна міжнародна структура, створена для виявлення, ізоляції та глибокого вивчення явищ, які не вкладаються у звичні закони фізики чи біології. Ми поєднуємо польове реагування, інженерне стримування та фундаментальну науку, щоб захистити цивільний світ від неконтрольованих загроз.</p>
+    <div class="org-grid">
+      <div class="org-box">
+        <h4>1. Наші завдання</h4>
+        <p style="font-size:14px; margin:0;">Пошук невідомих об'єктів, їх безпечне транспортування до секторів комплексу, розробка індивідуальних камер утримання та нейтралізація критичних ризиків.</p>
+      </div>
+      <div class="org-box">
+        <h4>2. Структура та відділи</h4>
+        <p style="font-size:14px; margin:0;">У комплексі діють науково-дослідний блок, служба безпеки (СБ), медичний корпус, архівний відділ, інженерно-технічна служба та підрозділи швидкого реагування.</p>
+      </div>
+      <div class="org-box">
+        <h4>3. Режим допуску</h4>
+        <p style="font-size:14px; margin:0;">Кожен співробітник отримує доступ лише до тих секторів і досьє, які необхідні для виконання його службових обов'язків. Порушення протоколу фіксується системою контролю.</p>
+      </div>
+      <div class="org-box">
+        <h4>4. Принципи роботи</h4>
+        <p style="font-size:14px; margin:0;">Жодна аномалія не вважається повністю вивченою без перевірки. Навіть безпечні або нейтралізовані об'єкти залишаються під обліком і спостереженням.</p>
+      </div>
+    </div>
   </div>
 
   <hr class="section-divider">
 
   <h2>Система класифікації аномалій NEON-SCP</h2>
   <div class="card">
-    <p>У міжнародній організації NEON-SCP існує спеціальна система класифікації аномалій. Вона потрібна для визначення рівня небезпеки об'єктів, складності їхнього утримання, можливостей використання та ступеня впливу на навколишній світ. Кожна аномалія після дослідження отримує відповідний клас. Класи допомагають працівникам організації зрозуміти, наскільки небезпечний об'єкт, яких заходів безпеки потрібно дотримуватися та як правильно з ним поводитися.</p>
-    <p><strong>У NEON-SCP існує дев'ять основних класів:</strong> Safe, Euclid, Keter, Void, Titan, Omega, Ghost, Logic і Selflock.</p>
+    <p>У міжнародній організації NEON-SCP існує спеціальна система класифікації аномалій. Вона потрібна для визначення рівня небезпеки об'єктів, складності їхнього утримання, можливостей використання та ступеня впливу на навколишній світ. Кожна аномалія після дослідження отримує відповідний клас.</p>
+    <p><strong>9 основних класів:</strong> Safe, Euclid, Keter, Void, Titan, Omega, Ghost, Logic і Selflock.</p>
     <p><strong>Коротко про класи NEON-SCP:</strong><br>
     🟢 Safe — безпечні.<br>
     🟡 Euclid — непередбачувані.<br>
@@ -161,7 +529,7 @@ section.active { display: block; }
   <h2>Реєстр аномальних об'єктів NEON-SCP</h2>
   <div id="scp-list-view">
     <p>У цьому документі зібрані зареєстровані аномальні об'єкти організації NEON-SCP. Натисніть на об'єкт, щоб відкрити його досьє.</p>
-    <input id="scp-search" class="search-box" type="text" placeholder="Пошук за номером або назвою (наприклад: SCP-005, Chronos, Анабель)..." oninput="renderScpList()">
+    <input id="scp-search" class="search-box" type="text" autocomplete="off" placeholder="Пошук за номером або назвою (наприклад: SCP-005, Chronos, Анабель)...">
     <div id="scp-cards"></div>
   </div>
   <div id="scp-dossier-view" style="display: none;">
@@ -171,20 +539,198 @@ section.active { display: block; }
 </section>
 
 <section id="base">
-  <h2>Комплекс NEON-SCP</h2>
-  <div class="card">Підземна база під горами. Доступ до секторів та приміщень.</div>
-</section>
+  <h2>Комплекс NEON-SCP — 2D Схема та сектори</h2>
+  <p style="color:#b8c7dc;">Чиста 2D-карта комплексу, відтворена за планами секторів (Штаб / Сектор 0 — Сектор 4). Товсті червоні перемички позначають двері та шлюзи між приміщеннями.</p>
 
-<section id="o5">
-  <h2>Рада O5</h2>
-  <div class="card">Закритий архів керівництва організації.</div>
+  <div class="base-layout">
+    <div class="blueprint-wrap">
+      <div class="blueprint-title">2D ПЛАН-СХЕМА КОМПЛЕКСУ NEON-SCP (ПАПЕРОВЕ КРЕСЛЕННЯ)</div>
+      <svg viewBox="0 0 760 980" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid #94a3b8; display:block;">
+        <!-- Сітка зошита -->
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbeafe" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="760" height="980" fill="url(#grid)" />
+
+        <!-- Зовнішнє оточення: Гори та Ліс -->
+        <path d="M 20 210 Q 120 175 210 215 T 370 210" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="150" y="192" font-size="12" font-weight="bold" fill="#475569">ГОРИ (ЗОВНІШНІЙ ПЕРИМЕТР)</text>
+
+        <path d="M 20 870 Q 130 835 240 885 T 370 920" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="145" y="905" font-size="12" font-weight="bold" fill="#475569">ЛІС / ЗАХИСНА ЗОНА</text>
+
+        <!-- СЕКТОР 0: ШТАБ ТА ПОВЕРХНЯ (ВЕРХ) -->
+        <rect x="20" y="16" width="720" height="165" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+        <rect x="20" y="16" width="125" height="26" fill="#0f172a"/>
+        <text x="32" y="34" font-size="12" font-weight="bold" fill="#ffffff">SECTOR 0 • ШТАБ</text>
+
+        <!-- Башти охорони -->
+        <rect x="430" y="28" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="456" cy="50" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <text x="434" y="84" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 1</text>
+
+        <rect x="575" y="28" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="601" cy="50" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <text x="579" y="84" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 2</text>
+
+        <rect x="295" y="102" width="52" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="321" cy="124" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <text x="298" y="159" font-size="11" font-weight="bold" fill="#0f172a">БАШНЯ 3</text>
+
+        <!-- Головна дорога та Ліфт -->
+        <path d="M 355 95 L 515 95 L 515 170" fill="none" stroke="#0f172a" stroke-width="3"/>
+        <rect x="640" y="115" width="80" height="52" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="663" y="145" font-size="12" font-weight="bold" fill="#0f172a">ЛІФТ</text>
+
+        <!-- ГОЛОВНИЙ ЦЕНТРАЛЬНИЙ КОРИДОР (ВЕРТИКАЛЬНИЙ) -->
+        <rect x="355" y="181" width="34" height="755" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+        <text x="376" y="545" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 376 545)">ГОЛОВНИЙ КОРИДОР</text>
+
+        <!-- СЕКТОР 1-2: АДМІНІСТРАТИВНА ТА МЕДИЧНА ЗОНА (ЛІВОРУЧ) -->
+        <rect x="25" y="235" width="135" height="65" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="36" y="264" font-size="11" font-weight="bold" fill="#0f172a">ОФІС ОРГАНІЗАЦІЇ</text>
+        <text x="36" y="280" font-size="10" fill="#334155">SECTOR 2</text>
+
+        <rect x="25" y="310" width="105" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="34" y="352" font-size="11" font-weight="bold" fill="#0f172a">АРХІВИ</text>
+        <text x="34" y="368" font-size="11" font-weight="bold" fill="#0f172a">ДОКУМЕНТІВ</text>
+
+        <rect x="138" y="310" width="115" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="148" y="352" font-size="11" font-weight="bold" fill="#0f172a">АДМІНІСТРА-</text>
+        <text x="148" y="368" font-size="11" font-weight="bold" fill="#0f172a">ТИВНА ЗОНА</text>
+
+        <rect x="175" y="235" width="165" height="65" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="190" y="265" font-size="11" font-weight="bold" fill="#0f172a">ЯЧЕЙКИ ПЕРСОНАЛУ</text>
+        <text x="190" y="281" font-size="10" fill="#334155">(Житлові комірки)</text>
+
+        <rect x="138" y="410" width="202" height="75" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="180" y="445" font-size="12" font-weight="bold" fill="#0f172a">МЕДИЧНА ЧАСТИНА</text>
+        <text x="180" y="462" font-size="10" fill="#334155">(2 поверхи / лазарет)</text>
+
+        <!-- КАФЕТЕРІЙ, СБ, КПП (НИЖЧЕ МЕДИЧНОЇ) -->
+        <rect x="165" y="498" width="175" height="68" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="210" y="535" font-size="12" font-weight="bold" fill="#0f172a">КАФЕТЕРІЙ</text>
+
+        <rect x="65" y="576" width="115" height="60" fill="#fee2e2" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="85" y="610" font-size="11" font-weight="bold" fill="#7f1d1d">СБ (ОХОРОНА)</text>
+
+        <rect x="190" y="576" width="150" height="60" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="220" y="605" font-size="11" font-weight="bold" fill="#0f172a">КПП / КІМНАТА</text>
+        <text x="220" y="620" font-size="10" fill="#334155">ВЧЕНИХ</text>
+
+        <!-- ПРАВА СТОРОНА: ЛАБОРАТОРІЇ, ІНТЕРКОМ, СКЛАДИ -->
+        <rect x="405" y="235" width="160" height="68" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="442" y="273" font-size="12" font-weight="bold" fill="#0f172a">ІНТЕРКОМ</text>
+
+        <rect x="575" y="235" width="165" height="68" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="615" y="268" font-size="11" font-weight="bold" fill="#0f172a">БІО-ЛАБ</text>
+        <text x="605" y="284" font-size="10" fill="#334155">Аналіз та тести</text>
+
+        <rect x="405" y="315" width="150" height="72" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="448" y="355" font-size="12" font-weight="bold" fill="#0f172a">СКЛАД</text>
+
+        <rect x="565" y="315" width="175" height="72" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="585" y="348" font-size="11" font-weight="bold" fill="#78350f">ТЮРМА ДЛЯ КЛАСУ D</text>
+        <text x="585" y="365" font-size="10" fill="#78350f">Сектор утримання</text>
+
+        <!-- СЕКТОР УТРИМАННЯ АНОМАЛІЙ (СЕКТОР 3-4) -->
+        <rect x="405" y="405" width="335" height="225" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+        <rect x="585" y="405" width="155" height="24" fill="#0f172a"/>
+        <text x="598" y="421" font-size="11" font-weight="bold" fill="#ffffff">SECTOR 3–4 • АНОМАЛІЇ</text>
+
+        <rect x="418" y="438" width="145" height="54" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/>
+        <text x="428" y="462" font-size="11" font-weight="bold" fill="#0f172a">КАМЕРИ KETER</text>
+        <text x="428" y="478" font-size="10" fill="#7f1d1d">SCP-007, 009, 016</text>
+
+        <rect x="575" y="438" width="152" height="54" fill="#fef9c3" stroke="#0f172a" stroke-width="2"/>
+        <text x="585" y="462" font-size="11" font-weight="bold" fill="#0f172a">КАМЕРИ EUCLID</text>
+        <text x="585" y="478" font-size="10" fill="#713f12">SCP-006, 008, 013–015</text>
+
+        <rect x="418" y="502" width="145" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+        <text x="428" y="526" font-size="11" font-weight="bold" fill="#0f172a">ЗОНА VOID / OMEGA</text>
+        <text x="428" y="542" font-size="10" fill="#1e293b">SCP-000, 005, 011</text>
+
+        <rect x="575" y="502" width="152" height="54" fill="#dcfce7" stroke="#0f172a" stroke-width="2"/>
+        <text x="585" y="526" font-size="11" font-weight="bold" fill="#0f172a">SELFLOCK / GHOST</text>
+        <text x="585" y="542" font-size="10" fill="#14532d">SCP-001–004, 010, 012</text>
+
+        <rect x="418" y="566" width="309" height="52" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+        <text x="435" y="590" font-size="11" font-weight="bold" fill="#0f172a">КАМЕРА «СТРАЖ ВОРІТ» (SCP-001) — ПЕЧЕРА / ШЛЮЗ</text>
+        <text x="435" y="606" font-size="10" fill="#334155">Автономний периметр утримання</text>
+
+        <!-- НИЖНІЙ РІВЕНЬ: УПРАВЛІННЯ, АУДИТОРІЯ, GYM ROOM -->
+        <rect x="95" y="655" width="245" height="82" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="145" y="694" font-size="12" font-weight="bold" fill="#0f172a">КІМНАТА УПРАВЛІННЯ</text>
+        <text x="145" y="711" font-size="10" fill="#334155">Центр контролю комплексу</text>
+
+        <rect x="145" y="748" width="195" height="68" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="195" y="786" font-size="12" font-weight="bold" fill="#0f172a">АУДИТОРІЯ</text>
+
+        <rect x="405" y="655" width="160" height="82" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="443" y="694" font-size="12" font-weight="bold" fill="#0f172a">GYM ROOM</text>
+        <text x="435" y="711" font-size="10" fill="#334155">Тренажерний зал</text>
+
+        <rect x="575" y="655" width="165" height="82" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="610" y="694" font-size="11" font-weight="bold" fill="#0f172a">КІМНАТА ДЛЯ</text>
+        <text x="625" y="711" font-size="11" font-weight="bold" fill="#0f172a">ПЕРСОНАЛУ</text>
+
+        <!-- ДВЕРІ / ШЛЮЗИ (ЖИРНІ ЧЕРВОНІ ПОЗНАЧКИ НА СТІНАХ) -->
+        <g fill="#dc2626" stroke="#7f1d1d" stroke-width="1">
+          <!-- Двері на ліфт та коридор -->
+          <rect x="352" y="176" width="40" height="8"/>
+          <rect x="636" y="132" width="8" height="18"/>
+          <!-- Двері лівого крила -->
+          <rect x="336" y="260" width="22" height="7"/>
+          <rect x="249" y="348" width="110" height="6" opacity="0.25"/>
+          <rect x="336" y="348" width="22" height="7"/>
+          <rect x="336" y="442" width="22" height="7"/>
+          <rect x="336" y="528" width="22" height="7"/>
+          <rect x="336" y="600" width="22" height="7"/>
+          <rect x="336" y="692" width="22" height="7"/>
+          <rect x="336" y="778" width="22" height="7"/>
+          <!-- Двері правого крила -->
+          <rect x="386" y="264" width="22" height="7"/>
+          <rect x="386" y="348" width="22" height="7"/>
+          <rect x="386" y="460" width="22" height="7"/>
+          <rect x="386" y="525" width="22" height="7"/>
+          <rect x="386" y="588" width="22" height="7"/>
+          <rect x="386" y="692" width="22" height="7"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="legend-panel">
+      <h3>Пояснення зон та навігації по карті</h3>
+      <div class="legend-item">
+        <span class="door-badge">ДВЕРІ / ШЛЮЗ</span> — жирна червона перемичка у стіні позначає вхід до кімнати або герметичний перехід у головний коридор.
+      </div>
+      <div class="legend-item">
+        <strong>1. SECTOR 0 (Штаб та поверхня):</strong> зовнішній периметр комплексу, 3 спостережні башти, під'їзна дорога та головний вантажно-пасажирський <strong>Ліфт</strong>, що спускається у підземні рівні.
+      </div>
+      <div class="legend-item">
+        <strong>2. Адміністративно-побутове крило (ліворуч):</strong> Офіс організації (Sector 2), житлові ячейки персоналу, Архів документів, Адміністративна зона, 2-поверхова <strong>Медична частина</strong>, Кафетерій, блок <strong>СБ</strong> та КПП.
+      </div>
+      <div class="legend-item">
+        <strong>3. Науково-технічне крило (праворуч):</strong> вузол зв'язку <strong>Інтерком</strong>, <strong>Біо-лабораторія</strong>, Склад обладнання та ізольована <strong>Тюрма для класу D</strong>.
+      </div>
+      <div class="legend-item">
+        <strong>4. SECTOR 3–4 (Зона утримання SCP):</strong> розподілена за класами небезпеки — камери <em>Keter</em>, <em>Euclid</em>, <em>Void/Omega</em>, <em>Selflock/Ghost</em> та окремий підземний шлюз-печера для <strong>SCP-001 «Страж воріт»</strong>.
+      </div>
+      <div class="legend-item">
+        <strong>5. Нижній рівень:</strong> <strong>Кімната управління</strong> (контроль усього комплексу), <strong>Аудиторія</strong> для інструктажів, тренувальний зал <strong>GYM ROOM</strong> та зона відпочинку.
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="ideas">
   <h2>Пропозиції</h2>
-  <p>Маєш ідею для нового SCP, кімнати або професії?</p>
-  <p>Напиши свою пропозицію:</p>
-  <textarea id="idea" placeholder="Твоя ідея..." style="width:95%;height:100px;"></textarea>
+  <div class="card">
+    <p>Маєш ідею для нового SCP, сектора на карті або професії в організації?</p>
+    <textarea id="idea" placeholder="Опиши свою пропозицію..." style="width:100%;height:110px;background:#111822;color:#fff;border:1px solid #00b7ff;border-radius:6px;padding:10px;font-size:15px;"></textarea>
+  </div>
 </section>
 </main>
 
@@ -230,7 +776,7 @@ const scpObjects = [
     code: "SCP-006",
     title: "«Смертельний стілець»",
     cls: "🟡 Euclid",
-    desc: "Смертельний стілець — аномальний предмет меблів, який отримав свою назву через небезпечні властивості. На відміну від звичайного стільця, цей об'єкт становить загрозу для людей, які з ним взаємодіють. Його точні властивості та принцип дії потребують дослідження. Клас Euclid присвоєно через необхідність постійного контролю та спостереження за об'єктом. Персонал NEON-SCP повинен дотримуватися встановлених правил безпеки під час роботи з ним. Об'єкт зберігається в спеціально визначеному місці комплексу."
+    desc: "Смертельний стілець — аномальний предмет меблів, який отримав свою назву через небезпечні властивості. На відміну від звичайного стільця, цей об'єкт становить загрозу для людей, які з ним взаємодіють. Його точні властивості та принцип дії потребують дослідження. Клас Euclid присвоєно через необхідність постійного контролю та спостереження за об'єктoм. Персонал NEON-SCP повинен дотримуватися встановлених правил безпеки під час роботи з ним. Об'єкт зберігається в спеціально визначеному місці комплексу."
   },
   {
     code: "SCP-007",
@@ -254,7 +800,7 @@ const scpObjects = [
     code: "SCP-010",
     title: "«Біологічна аномалія»",
     cls: "🔵 Ghost",
-    desc: "SCP-010 — група біологічних аномалій, до якої належать два окремі об'єкти: SCP-010-A та SCP-010-B. Вони мають різне походження та особливості, проте обидва були зареєстровані в архіві NEON-SCP. SCP-010-A отримав назву «Вірус-паразит», а SCP-010-B — «Підземні». Обидва об'єкти мають статус ліквідованих, тому загальна класифікація SCP-010 — Ghost. Інформація про них зберігається для документування історії організації, попередніх досліджень та обставин ліквідації. Навіть після ліквідації об'єктів їхні архівні записи залишаються важливими для майбутніх дослідників."
+    desc: "SCP-010 — група біологічних аномалій, до якої належать два окремі об'єкти: SCP-010-A та SCP-010-B. Вони мають різне походження та особливості, проте обидва були зареєстровані в архіві NEON-SCP. SCP-010-A отримав назву «Вірус-паразит», а SCP-010-B — «Підземні». Обидва об'єкти мають статус ліквідованих, тому загальна класифікація SCP-010 — Ghost. Інформація про них зберігається для документування історії організації, попередніх досліджень та обставин ліквідації."
   },
   {
     code: "SCP-010-A",
@@ -272,37 +818,37 @@ const scpObjects = [
     code: "SCP-011",
     title: "«Збіг?»",
     cls: "⚫ Void",
-    desc: "«Збіг?» — аномалія, зареєстрована під номером SCP-011. Її назва пов'язана з питанням про випадковість подій та можливе існування прихованих закономірностей. Об'єкт отримав клас Void, що вказує на надзвичайну складність контролю або утримання. Його справжня природа, походження та можливості поки що не мають достатнього наукового пояснення. Для NEON-SCP цей об'єкт залишається загадкою, яка потребує подальшого дослідження. Усі нові спостереження повинні бути внесені до його особової справи."
+    desc: "«Збіг?» — аномалія, зареєстрована під номером SCP-011. Її назва пов'язана з питанням про випадковість подій та можливе існування прихованих закономірностей. Об'єкт отримав клас Void, що вказує на надзвичайну складність контролю або утримання. Його справжня природа, походження та можливості поки що не мають достатнього наукового пояснення. Для NEON-SCP цей об'єкт залишається загадкою, яка потребує подальшого дослідження."
   },
   {
     code: "SCP-012",
     title: "«Біла куля»",
     cls: "🔵 Ghost",
-    desc: "Біла куля — аномальний об'єкт сферичної форми, який раніше проявляв незвичайні властивості. Він отримав свою назву завдяки зовнішньому вигляду. За архівними відомостями, об'єкт належить до класу Ghost, тобто його аномальні властивості були нейтралізовані або він втратив здатність проявляти початкову активність. Незважаючи на це, Біла куля залишається частиною архіву NEON-SCP. Її історія та попередні властивості можуть становити науковий інтерес для дослідників організації."
+    desc: "Біла куля — аномальний об'єкт сферичної форми, який раніше проявляв незвичайні властивості. Він отримав свою назву завдяки зовнішньому вигляду. За архівними відомостями, об'єкт належить до класу Ghost, тобто його аномальні властивості були нейтралізовані або він втратив здатність проявляти початкову активність. Незважаючи на це, Біла куля залишається частиною архіву NEON-SCP."
   },
   {
     code: "SCP-013",
     title: "«Bliss Stone» (Камінь блаженства)",
     cls: "🟡 Euclid",
-    desc: "Bliss Stone — аномальний камінь, який має незвичайні властивості та отримав окрему реєстрацію в NEON-SCP. Об'єкт відомий під назвою «Камінь блаженства» і становить інтерес для дослідників через свій вплив та особливості взаємодії з навколишнім середовищем. Його класифіковано як Euclid, оскільки поведінка та властивості потребують постійного спостереження. Об'єкт зберігається під контролем організації. Дослідники продовжують вивчати його походження, склад і всі можливі аномальні прояви."
+    desc: "Bliss Stone — аномальний камінь, який має незвичайні властивості та отримав окрему реєстрацію в NEON-SCP. Об'єкт відомий під назвою «Камінь блаженства» і становить інтерес для дослідників через свій вплив та особливості взаємодії з навколишнім середовищем. Його класифіковано як Euclid, оскільки поведінка та властивості потребують постійного спостереження. Об'єкт зберігається під контролем організації."
   },
   {
     code: "SCP-014",
     title: "«Аномальна кавомашина»",
     cls: "🟡 Euclid",
-    desc: "Аномальна кавомашина — предмет побутової техніки, який зовні може нагадувати звичайний пристрій для приготування кави. Проте він отримав реєстрацію SCP через наявність незвичайних властивостей. Об'єкт належить до класу Euclid, тому потребує спостереження та контрольованих досліджень. Його точні можливості, принцип роботи та умови прояву аномальних властивостей ще потребують уточнення. Для NEON-SCP він є прикладом того, що навіть звичайні побутові предмети можуть мати незрозумілу природу. Об'єкт перебуває під контролем організації."
+    desc: "Аномальна кавомашина — предмет побутової техніки, який зовні може нагадувати звичайний пристрій для приготування кави. Проте він отримав реєстрацію SCP через наявність незвичайних властивостей. Об'єкт належить до класу Euclid, тому потребує спостереження та контрольованих досліджень. Його точні можливості, принцип роботи та умови прояву аномальних властивостей ще потребують уточнення."
   },
   {
     code: "SCP-015",
     title: "«Кристал наказу»",
     cls: "🟡 Euclid",
-    desc: "Кристал наказу — аномальний кристал, який має незвичайну властивість впливати на сприйняття та поведінку людини за певних умов. Його головна особливість полягає у зв'язку між словесними командами та реакцією людини, яка розуміє відповідну мову. Для прояву властивостей важливими є умови взаємодії з кристалом. Об'єкт класифіковано як Euclid через необхідність постійного контролю та дослідження. Він становить інтерес для психологічного та аномального відділів NEON-SCP. Його властивості потребують обережного вивчення, оскільки можуть впливати на рішення та сприйняття людей."
+    desc: "Кристал наказу — аномальний кристал, який має незвичайну властивість впливати на сприйняття та поведінку людини за певних умов. Його головна особливість полягає у зв'язку між словесними командами та реакцією людини, яка розуміє відповідну мову. Для прояву властивостей важливими є умови взаємодії з кристалом. Об'єкт класифіковано як Euclid через необхідність постійного контролю та дослідження."
   },
   {
     code: "SCP-016",
     title: "«Лялька Анабель»",
     cls: "🔴 Keter",
-    desc: "Лялька Анабель — аномальний предмет у вигляді дитячої ляльки, який отримав реєстрацію під номером SCP-016. Об'єкт відомий незвичайною поведінкою: його положення може змінюватися без очевидного пояснення, а поруч із ним можуть спостерігатися незрозумілі звуки та перешкоди в роботі камер. Також у звітах згадуються випадки відчуття сторонньої присутності поблизу ляльки. Через непередбачуваність проявів і складність контролю об'єкт отримав клас Keter. NEON-SCP зберігає його в спеціальному захищеному місці. Дослідження продовжуються для встановлення справжньої природи ляльки та меж її можливостей."
+    desc: "Лялька Анабель — аномальний предмет у вигляді дитячої ляльки, який отримав реєстрацію під номером SCP-016. Об'єкт відомий незвичайною поведінкою: його положення може змінюватися без очевидного пояснення, а поруч із ним можуть спостерігатися незрозумілі звуки та перешкоди в роботі камер. Також у звітах згадуються випадки відчуття сторонньої присутності поблизу ляльки. Через непередбачуваність проявів і складність контролю об'єкт отримав клас Keter."
   }
 ];
 
@@ -310,53 +856,68 @@ const classificationList = [
   {
     name: "🟢 1. Safe (Сейф)",
     short: "Безпечні.",
-    full: "Safe — це клас безпечних аномалій, які легко контролювати та утримувати у спеціально обладнаних приміщеннях. Такі об'єкти зазвичай не становлять серйозної загрози для персоналу та навколишнього середовища, якщо дотримуватися встановлених правил безпеки. Їхні аномальні властивості переважно стабільні, передбачувані та не створюють значних проблем під час дослідження. Аномалії класу Safe можуть мати незвичайні властивості, наприклад, змінювати колір, температуру, форму або видавати невідомі звуки. Проте їхня поведінка залишається достатньо стабільною, щоб організація могла без особливих труднощів забезпечувати їхнє утримання. Навіть безпечні об'єкти потребують спостереження, адже невідомі властивості можуть проявитися за певних умов."
+    full: "Safe — це клас безпечних аномалій, які легко контролювати та утримувати у спеціально обладнаних приміщеннях. Такі об'єкти зазвичай не становлять серйозної загрози для персоналу та навколишнього середовища, якщо дотримуватися встановлених правил безпеки. Їхні аномальні властивості переважно стабільні, передбачувані та не створюють значних проблем під час дослідження."
   },
   {
     name: "🟡 2. Euclid (Евклід)",
     short: "Непередбачувані.",
-    full: "Euclid — це клас непередбачуваних аномалій, які потребують постійного контролю та регулярного спостереження. Їхня поведінка, властивості або реакції можуть змінюватися залежно від різних обставин. Такі об'єкти складніше утримувати, ніж Safe, оскільки організація не завжди може точно передбачити їхні дії. Аномалії класу Euclid можуть проявляти активність без очевидної причини, змінювати свої властивості або реагувати на присутність людей. Деякі з них можуть бути небезпечними лише за певних умов, наприклад, під час контакту з іншими предметами або живими організмами. Для їхнього утримання використовуються спеціальні камери спостереження, системи контролю доступу та регулярні перевірки персоналу. Основне завдання NEON-SCP — дослідити поведінку таких об'єктів і зробити їх максимально передбачуваними."
+    full: "Euclid — це клас непередбачуваних аномалій, які потребують постійного контролю та регулярного спостереження. Їхня поведінка, властивості або реакції можуть змінюватися залежно від різних обставин. Такі об'єкти складніше утримувати, ніж Safe, оскільки організація не завжди може точно передбачити їхні дії."
   },
   {
     name: "🔴 3. Keter (Кетер)",
     short: "Дуже небезпечні.",
-    full: "Keter — це клас дуже небезпечних аномалій, які надзвичайно складно контролювати та утримувати. Такі об'єкти можуть становити серйозну загрозу для персоналу, окремих територій або навіть цілих міст. Їхні властивості часто мають складний характер, а звичайні методи утримання можуть виявитися недостатньо ефективними. Аномалії класу Keter можуть проявляти агресивну поведінку, порушувати роботу електронних систем, змінювати навколишнє середовище або самостійно намагатися залишити місце утримання. Деякі об'єкти цього класу здатні поширювати свої аномальні властивості на інші предмети чи організми. Для роботи з ними NEON-SCP встановлює найвищі вимоги до безпеки, обмежує доступ сторонніх осіб та використовує спеціалізовані системи спостереження. Навіть за наявності надійного утримання такі аномалії потребують постійної уваги."
+    full: "Keter — це клас дуже небезпечних аномалій, які надзвичайно складно контролювати та утримувати. Такі об'єкти можуть становити серйозну загрозу для персоналу, окремих територій або навіть цілих міст. Їхні властивості часто мають складний характер, а звичайні методи утримання можуть виявитися недостатньо ефективними."
   },
   {
     name: "⚫ 4. Void (Войд)",
     short: "Майже неконтрольовані.",
-    full: "Void — це клас аномалій, які практично неможливо повністю контролювати або утримувати звичайними методами. Такі об'єкти можуть мати невідоме походження, незрозумілі властивості або впливати на простір, час і навколишню реальність. Їхня поведінка часто виходить за межі можливостей сучасної науки. Аномалії класу Void можуть становити надзвичайну небезпеку через те, що організація не здатна повністю зрозуміти принцип їхньої роботи. Деякі з них можуть не піддаватися фізичному впливу, зникати без пояснення або проявляти властивості, які неможливо відтворити в лабораторних умовах. Утримання таких об'єктів є одним із найскладших завдань NEON-SCP. Для їхнього дослідження створюються окремі програми спостереження, а інформація про них може мати найвищий рівень секретності. Навіть найкращі системи організації не гарантують повного контролю над Void."
+    full: "Void — це клас аномалій, які практично неможливо повністю контролювати або утримувати звичайними методами. Такі об'єкти можуть мати невідоме походження, незрозумілі властивості або впливати на простір, час і навколишню реальність."
   },
   {
     name: "🟣 5. Titan (Титан)",
     short: "Використовуються для стримування інших аномалій.",
-    full: "Titan — це клас надзвичайно важливих аномалій, які NEON-SCP використовує для стримування, нейтралізації або контролю інших аномальних об'єктів. На відміну від більшості класів, Titan визначається не лише небезпекою аномалії, а й її особливим призначенням для організації. Такі об'єкти можуть мати унікальні властивості, які дозволяють протидіяти іншим аномаліям. Наприклад, одна аномалія Titan може блокувати здібності іншого об'єкта, обмежувати його переміщення або зменшувати вплив на навколишнє середовище. Завдяки цьому вони відіграють важливу роль у системі безпеки NEON-SCP. Проте використання Titan також може бути небезпечним, оскільки сама аномалія може мати складні умови утримання та власні непередбачувані властивості. Тому кожен об'єкт цього класу проходить ретельне дослідження перед використанням."
+    full: "Titan — це клас надзвичайно важливих аномалій, які NEON-SCP використовує для стримування, нейтралізації або контролю інших аномальних об'єктів. На відміну від більшості класів, Titan визначається не лише небезпекою аномалії, а й її особливим призначенням для організації."
   },
   {
     name: "🔥 6. Omega (Омега)",
     short: "Глобальна або світова загроза.",
-    full: "Omega — це клас аномалій найвищого рівня глобальної загрози, які здатні спричинити катастрофічні наслідки для людства, планети або навіть усього світу. Такі об'єкти можуть володіти надзвичайно потужними властивостями, які виходять далеко за межі звичайних можливостей науки та технологій. Аномалії класу Omega можуть становити загрозу знищення великих територій, порушення природних законів, глобальних змін навколишнього середовища або повного знищення цивілізації. Деякі з них можуть бути настільки потужними, що звичайні методи стримування не мають жодного ефекту. Для NEON-SCP такі об'єкти є пріоритетними для дослідження та спостереження. Інформація про них зазвичай має найвищий рівень секретності та доступна лише обмеженому колу керівництва, зокрема Раді O5. Клас Omega означає, що існування аномалії може становити загрозу світового масштабу."
+    full: "Omega — це клас аномалій найвищого рівня глобальної загрози, які здатні спричинити катастрофічні наслідки для людства, планети або навіть усього світу. Такі об'єкти можуть володіти надзвичайно потужними властивостями, які виходять далеко за межі звичайних можливостей науки та технологій."
   },
   {
     name: "🔵 7. Ghost (Гост)",
     short: "Нейтралізовані або ліквідовані.",
-    full: "Ghost — це клас нейтралізованих або ліквідованих аномалій, які втратили свої аномальні властивості та більше не становлять початкової загрози. До цього класу належать об'єкти, які були знищені, остаточно знешкоджені, втратили свої незвичайні здібності або з інших причин перестали проявляти аномальну активність. Після отримання класу Ghost об'єкт може залишатися на території комплексу для подальшого дослідження, зберігання або документування. Навіть якщо аномалія більше не проявляє своїх властивостей, NEON-SCP може продовжувати спостереження, щоб переконатися, що вона не відновить свою активність. Також до цього класу можуть належати повністю ліквідовані об'єкти, від яких залишилися лише документи, записи або звіти дослідників. Важливо розуміти, що Ghost не означає обов'язково привида чи примарну істоту. У системі NEON-SCP це позначення стану аномалії — вона більше не є активною загрозою."
+    full: "Ghost — це клас нейтралізованих або ліквідованих аномалій, які втратили свої аномальні властивості та більше не становлять початкової загрози. У системі NEON-SCP це позначення стану аномалії — вона більше не є активною загрозою."
   },
   {
     name: "⚪ 8. Logic (Лоджик)",
     short: "Пояснені наукою.",
-    full: "Logic — це клас аномалій, які були повністю пояснені за допомогою науки та досліджень. Спочатку такі об'єкти могли здаватися незрозумілими, порушувати відомі наукові уявлення або демонструвати незвичайні властивості. Проте після тривалого вивчення спеціалісти NEON-SCP змогли встановити причину їхньої поведінки та пояснити всі аномальні явища. Об'єкти класу Logic більше не вважаються науково незрозумілими, оскільки їхні властивості отримали логічне та підтверджене пояснення. Наприклад, предмет, який раніше здавався здатним самостійно змінювати температуру, після дослідження може виявитися складним фізичним механізмом. Такі об'єкти можуть залишатися в архіві організації для подальшого вивчення, навчання персоналу або використання в наукових цілях. Отримання класу Logic означає, що NEON-SCP змогла повністю розкрити природу явища та пояснити його науковими методами."
+    full: "Logic — це клас аномалій, які були повністю пояснені за допомогою науки та досліджень. Після тривалого вивчення спеціалісти NEON-SCP змогли встановити причину їхньої поведінки та пояснити всі аномальні явища."
   },
   {
     name: "🟤 9. Selflock (Селфлок)",
     short: "Самостійно виконують умови утримання.",
-    full: "Selflock — це клас аномалій, які самостійно виконують умови власного утримання. Особливість таких об'єктів полягає в тому, що для їхнього стримування не завжди потрібні складні системи безпеки, спеціальні камери або постійне втручання персоналу. Їхні власні аномальні властивості створюють умови, за яких вони не можуть або не прагнуть залишити визначене місце утримання. Наприклад, аномалія може самостійно створювати навколо себе захисне поле, яке не дозволяє їй переміщатися за певні межі, або автоматично повертатися до початкового місця після будь-якого переміщення. Інші об'єкти можуть мати особливі правила поведінки, через які вони постійно залишаються у визначеному середовищі. Для NEON-SCP такі аномалії становлять окремий науковий інтерес, оскільки їхні властивості фактично виконують функцію системи утримання. Проте це не означає, що вони повністю безпечні. Організація повинна досліджувати їхні умови роботи та перевіряти, чи не можуть ці умови змінитися."
+    full: "Selflock — це клас аномалій, які самостійно виконують умови власного утримання. Їхні власні аномальні властивості створюють умови, за яких вони не можуть або не прагнуть залишити визначене місце утримання."
   }
 ];
 
+function toggleDrawer(open) {
+  const drawer = document.getElementById('right-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (open) {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+  } else {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+}
+
 function renderScpList() {
   const container = document.getElementById('scp-cards');
-  const query = (document.getElementById('scp-search')?.value || '').trim().toLowerCase();
+  const searchInput = document.getElementById('scp-search');
+  const currentScrollY = window.scrollY;
+  const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
   const filtered = scpObjects
     .map((item, index) => ({ item, index }))
     .filter(({ item }) =>
@@ -368,18 +929,22 @@ function renderScpList() {
 
   if (filtered.length === 0) {
     container.innerHTML = `<div class="card"><p>За запитом нічого не знайдено.</p></div>`;
-    return;
+  } else {
+    container.innerHTML = filtered.map(({ item, index }) => `
+      <div class="card scp-item">
+        <div class="scp-header">
+          <span class="scp-code">${item.code} — ${item.title}</span>
+          <span class="scp-class">${item.cls}</span>
+        </div>
+        <button type="button" class="btn" onclick="openDossier(${index})">Відкрити досьє</button>
+      </div>
+    `).join('');
   }
 
-  container.innerHTML = filtered.map(({ item, index }) => `
-    <div class="card scp-item">
-      <div class="scp-header">
-        <span class="scp-code">${item.code} — ${item.title}</span>
-        <span class="scp-class">${item.cls}</span>
-      </div>
-      <button class="btn" onclick="openDossier(${index})">Відкрити досьє</button>
-    </div>
-  `).join('');
+  // Фіксуємо позицію скролу, щоб браузер не перетягував сторінку вверх
+  requestAnimationFrame(() => {
+    window.scrollTo(0, currentScrollY);
+  });
 }
 
 function renderClasses() {
@@ -402,6 +967,7 @@ function openDossier(index) {
     <p><strong>Опис:</strong> ${item.desc}</p>
   `;
   document.getElementById('scp-dossier-view').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function closeDossier() {
@@ -412,10 +978,17 @@ function closeDossier() {
 function show(id) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(btn => {
+    btn.classList.toggle('active-link', btn.dataset.sec === id);
+  });
   if (id === 'scp') {
     closeDossier();
   }
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+document.getElementById('scp-search').addEventListener('input', renderScpList);
 
 renderScpList();
 renderClasses();
